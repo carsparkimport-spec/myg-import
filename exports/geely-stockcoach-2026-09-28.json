@@ -1,0 +1,1143 @@
+[
+  {
+    "documents": [
+      {
+        "documentId": 92119,
+        "vehicleId": 72018,
+        "documentType": "StockCoachCarDetail",
+        "name": "92119_Geely_Starray_StockCoachCarDetail_EN-US_2026-09-24.pdf",
+        "url": "https://carconnexapp.blob.core.windows.net/images/Production/vehicle/72018/document/92119_Geely_Starray_StockCoachCarDetail_EN-US_2026-09-24.pdf",
+        "isAvailableForPublic": true,
+        "language": "EN-US"
+      }
+    ],
+    "options": [
+      {
+        "id": 203,
+        "code": "AMBIENTL",
+        "name": "Éclairage ambiant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 205,
+        "code": "AUTOCLIMA",
+        "name": "Climatisation automatique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 207,
+        "code": "AUTDMIRR",
+        "name": "Rétroviseur électrochrome automatique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 210,
+        "code": "TAILGELC",
+        "name": "Hayon électrique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 214,
+        "code": "HEADUP",
+        "name": "Affichage tête haute",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 215,
+        "code": "HTDWINDS",
+        "name": "Pare-brise chauffant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 216,
+        "code": "HILLHOLD",
+        "name": "Aide au maintien en côte",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 220,
+        "code": "MIRELEAD",
+        "name": "Rétroviseurs à réglage électrique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 223,
+        "code": "STDRIELE",
+        "name": "Siège conducteur réglable électriquement",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 224,
+        "code": "STDRIMEM",
+        "name": "Siège conducteur à réglage électrique avec mémoire",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 225,
+        "code": "STHEATF",
+        "name": "Siège chauffant avant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 229,
+        "code": "STVENTF",
+        "name": "Ventilation des sièges avant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 230,
+        "code": "STFROELE",
+        "name": "Sièges avant réglables électriquement",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 237,
+        "code": "RAINSENS",
+        "name": "Capteur de pluie",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 242,
+        "code": "KYLSSTEN",
+        "name": "Démarrage et entrée sans clé",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 250,
+        "code": "GLSSRFOP",
+        "name": "Toit en verre coulissant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 253,
+        "code": "WRLSCHAR",
+        "name": "Chargement sans fil",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 269,
+        "code": "ELECPARK",
+        "name": "Frein de stationnement électronique",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 281,
+        "code": "LGHTSAUT",
+        "name": "Lumières automatiques",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 284,
+        "code": "LEDLIGHTS",
+        "name": "Phares LED",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 288,
+        "code": "CMRA360",
+        "name": "Caméra de recul 360°",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 291,
+        "code": "PRKASSF",
+        "name": "Capteur d'aide au stationnement avant",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 292,
+        "code": "PRKASSR",
+        "name": "Capteur d'aide au stationnement arrière",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 298,
+        "code": "TIREMONI",
+        "name": "Surveillance de la pression des pneus",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 299,
+        "code": "TRACTION",
+        "name": "Contrôle de traction",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 318,
+        "code": "SNDSYSUP",
+        "name": "Mise à niveau du système audio",
+        "optionTypeCode": "INFOTAIN",
+        "optionTypeName": "Infotainment"
+      },
+      {
+        "id": 329,
+        "code": "ALORIM",
+        "name": "Jantes en alliage",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 338,
+        "code": "ROOFRACK",
+        "name": "Bars de toit",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 348,
+        "code": "TINTEDWI",
+        "name": "Vitres surteintées",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 371,
+        "code": "ALORIM19",
+        "name": "Jantes en alliage de 19 pouces",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 378,
+        "code": "MIRELEFO",
+        "name": "Rétroviseurs électriques rabattables",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      }
+    ],
+    "equipments": [
+      {
+        "name": "Maintien automatique (AVH)",
+        "originalName": "Maintien automatique (AVH)",
+        "language": "FR"
+      },
+      {
+        "name": "Système d'aide à la conduite de niveau L2",
+        "originalName": "Système d'aide à la conduite de niveau L2",
+        "language": "FR"
+      },
+      {
+        "name": "Accès et démarrage sans clé",
+        "originalName": "Accès et démarrage sans clé",
+        "language": "FR"
+      },
+      {
+        "name": "Volant chauffant, multifonction gainé de revêtement synthétique",
+        "originalName": "Volant chauffant, multifonction gainé de revêtement synthétique",
+        "language": "FR"
+      },
+      {
+        "name": "Barres de toit",
+        "originalName": "Barres de toit",
+        "language": "FR"
+      },
+      {
+        "name": "Système de contrôle de traction Geely (G-TCS)",
+        "originalName": "Système de contrôle de traction Geely (G-TCS)",
+        "language": "FR"
+      },
+      {
+        "name": "Système d'infodivertissement FLYME AUTO",
+        "originalName": "Système d'infodivertissement FLYME AUTO",
+        "language": "FR"
+      },
+      {
+        "name": "Rétroviseur intérieur électrochrome",
+        "originalName": "Rétroviseur intérieur électrochrome",
+        "language": "FR"
+      },
+      {
+        "name": "Jantes alliage 19\"",
+        "originalName": "Jantes alliage 19\"",
+        "language": "FR"
+      },
+      {
+        "name": "Revêtement de siège en revêtement synthétique perforé",
+        "originalName": "Revêtement de siège en revêtement synthétique perforé",
+        "language": "FR"
+      },
+      {
+        "name": "Affichage tête haute sur pare-brise (W-HUD)",
+        "originalName": "Affichage tête haute sur pare-brise (W-HUD)",
+        "language": "FR"
+      },
+      {
+        "name": "Sièges avant chauffants/ventilés",
+        "originalName": "Sièges avant chauffants/ventilés",
+        "language": "FR"
+      },
+      {
+        "name": "Système de surveillance de pression des pneus avec affichage numérique (TPMS)",
+        "originalName": "Système de surveillance de pression des pneus avec affichage numérique (TPMS)",
+        "language": "FR"
+      },
+      {
+        "name": "Système audio FLYME SOUND 16 HP",
+        "originalName": "Système audio FLYME SOUND 16 HP",
+        "language": "FR"
+      },
+      {
+        "name": "Siège passager électrique 4 directions",
+        "originalName": "Siège passager électrique 4 directions",
+        "language": "FR"
+      },
+      {
+        "name": "Radars de stationnement avant et arrière avec Vue panoramique 360°",
+        "originalName": "Radars de stationnement avant et arrière avec Vue panoramique 360°",
+        "language": "FR"
+      },
+      {
+        "name": "Phares automatiques full LED",
+        "originalName": "Phares automatiques full LED",
+        "language": "FR"
+      },
+      {
+        "name": "Vitres arrière et pare-brise teintés",
+        "originalName": "Vitres arrière et pare-brise teintés",
+        "language": "FR"
+      },
+      {
+        "name": "Climatisation automatique",
+        "originalName": "Climatisation automatique",
+        "language": "FR"
+      },
+      {
+        "name": "Peinture métallisée",
+        "originalName": "Peinture métallisée",
+        "language": "FR"
+      },
+      {
+        "name": "Hayon électrique",
+        "originalName": "Hayon électrique",
+        "language": "FR"
+      },
+      {
+        "name": "Essuie-glaces automatiques avec détecteur de pluie",
+        "originalName": "Essuie-glaces automatiques avec détecteur de pluie",
+        "language": "FR"
+      },
+      {
+        "name": "Rétroviseurs extérieurs électriques et rabattables",
+        "originalName": "Rétroviseurs extérieurs électriques et rabattables",
+        "language": "FR"
+      },
+      {
+        "name": "Feux arrière full LED",
+        "originalName": "Feux arrière full LED",
+        "language": "FR"
+      },
+      {
+        "name": "Chauffage et dégivrage pare-brise avant/arrière",
+        "originalName": "Chauffage et dégivrage pare-brise avant/arrière",
+        "language": "FR"
+      },
+      {
+        "name": "Système de freinage multi-collision (PIB)",
+        "originalName": "Système de freinage multi-collision (PIB)",
+        "language": "FR"
+      },
+      {
+        "name": "Chargeur téléphone sans fil",
+        "originalName": "Chargeur téléphone sans fil",
+        "language": "FR"
+      },
+      {
+        "name": "Siège conducteur électrique 6 directions avec fonction mémoire",
+        "originalName": "Siège conducteur électrique 6 directions avec fonction mémoire",
+        "language": "FR"
+      },
+      {
+        "name": "Toit panoramique ouvrant avec store électrique",
+        "originalName": "Toit panoramique ouvrant avec store électrique",
+        "language": "FR"
+      },
+      {
+        "name": "Planche de bord en revêtement synthétique",
+        "originalName": "Planche de bord en revêtement synthétique",
+        "language": "FR"
+      },
+      {
+        "name": "Frein de stationnement électronique (EPB)",
+        "originalName": "Frein de stationnement électronique (EPB)",
+        "language": "FR"
+      },
+      {
+        "name": "Éclairage d'ambiance 256 couleurs",
+        "originalName": "Éclairage d'ambiance 256 couleurs",
+        "language": "FR"
+      },
+      {
+        "name": "Système de surveillance du conducteur (DMS)",
+        "originalName": "Système de surveillance du conducteur (DMS)",
+        "language": "FR"
+      },
+      {
+        "name": "Autonomie électrique : 136km / Autonomie combinée : 1055km",
+        "originalName": "Autonomie électrique : 136km / Autonomie combinée : 1055km",
+        "language": "FR"
+      }
+    ],
+    "damages": [],
+    "id": 72018,
+    "externalReference": "GLI00097727",
+    "vin": "LB3P11SD5TH372219",
+    "licencePlate": null,
+    "availability": "STOCK",
+    "lastUpdatedDate": "2026-09-24T00:00:00+00:00",
+    "generalInfo": {
+      "make": "Geely",
+      "makeCode": "GEELY",
+      "model": "Starray",
+      "modelCode": "STARRAY",
+      "finish": "MAX+",
+      "mileage": 10,
+      "vehicleCondition": "Pre-registered",
+      "vehicleConditionCode": "PREREGI",
+      "vehicleDescription": "MAX+ EM-i 262ch",
+      "marginCar": false,
+      "t1Vehicle": false,
+      "eur1Vehicle": false,
+      "damageRepairCost": null
+    },
+    "pricing": {
+      "additionalCosts": [],
+      "price": {
+        "price": 26900,
+        "cataloguePriceDto": {
+          "catalogueInternalPriceBe": null,
+          "catalogueOptionPriceBe": null,
+          "catalogueInternalPriceDe": null,
+          "catalogueOptionPriceDe": null,
+          "catalogueInternalPriceFr": 38990,
+          "catalogueOptionPriceFr": 708,
+          "catalogueTrimPrice": null,
+          "catalogueOptionsPrice": null
+        }
+      }
+    },
+    "body": {
+      "name": "SUV / Off-Road",
+      "code": "SUVOF",
+      "vehicleType": "Passenger car",
+      "vehicleTypeCode": "PASSENGE",
+      "doors": 5,
+      "color": {
+        "name": "Blue",
+        "code": "BLUE",
+        "factoryCode": "Bleu Glacier",
+        "hex": null,
+        "cmyk": null,
+        "metallicColor": false
+      },
+      "booth": {
+        "volumeLitersMin": null,
+        "volumeLitersMax": 528
+      },
+      "dimension": {
+        "heightCm": 1685,
+        "lengthCm": 4740,
+        "widthCm": 1905,
+        "wheelbaseCm": 2755
+      },
+      "weight": {
+        "emptyKg": 1815,
+        "maxKg": null
+      }
+    },
+    "engine": {
+      "fuelType": "Plug-in Hybrid Gasoline",
+      "fuelTypeCode": "PLINGAS",
+      "isHybrid": true,
+      "description": "EM-i 262ch",
+      "cylinderCapacityCm3": 1499,
+      "cylinderCapacityLiter": "1,5",
+      "cylinders": null,
+      "powerKw": 73,
+      "powerHp": 100,
+      "fiscalHp": null,
+      "kwCombustionEngine": null,
+      "kwElectricalEngine": null,
+      "electricRangeWltpKm": null,
+      "batterCheckProviderName": null,
+      "batteryStateOfHealth": null,
+      "electricRangeUrbanWltp": null,
+      "batteryCapacityKwH": null,
+      "chargingCapacityKw": null,
+      "fastChargeCapacityKw": null,
+      "fastChargeCapacity": null,
+      "onboardChargerType": null,
+      "onboardChargerTypeCode": null,
+      "consumption": {
+        "wltpWeightedCombined": null,
+        "wltpCombined": 1.6,
+        "wltpLow": null,
+        "wltpHigh": null,
+        "wltpMedium": null,
+        "wltpExtraHigh": null
+      },
+      "emission": {
+        "emissionStandard": "Euro 6",
+        "emissionStandardCode": "EURO6",
+        "emissionText": null,
+        "emissionTextCode": null,
+        "nedc": null,
+        "wltp": 36
+      }
+    },
+    "gearbox": {
+      "gearbox": "Automatic",
+      "gearboxCode": "AUTOMATI",
+      "gears": 1,
+      "driveTrain": "Front",
+      "driveTrainCode": "FRONT"
+    },
+    "interior": {
+      "seats": 5,
+      "color": {
+        "name": "Blue",
+        "code": "BLUE",
+        "factoryCode": null,
+        "hex": null,
+        "cmyk": null,
+        "metallicColor": null
+      },
+      "upholstery": "Part leather",
+      "upholsteryCode": "PARTLEA"
+    },
+    "administration": {
+      "estimatedDate": null,
+      "producedForCountry": null,
+      "producedForCountryCode": null,
+      "originCountry": "Belgium",
+      "originCountryCode": "BE",
+      "forbiddenCountryCodes": [],
+      "currentLocation": {
+        "country": "Belgium",
+        "countryCode": "BE",
+        "city": "Tienen",
+        "zipCode": "3300"
+      },
+      "documents": [
+        {
+          "code": "REGISTRA",
+          "name": "RegistrationIncluded"
+        }
+      ],
+      "accessories": []
+    },
+    "warranty": {
+      "firstRegistrationDate": "2026-09-01T22:00:00Z",
+      "registrationCountry": "Belgium",
+      "registrationCountryCode": "BE",
+      "active": false,
+      "startDate": "2026-09-01T22:00:00Z",
+      "endDate": null,
+      "lengthMonths": null,
+      "milesLimit": null,
+      "batteryStartDate": "2026-09-01T22:00:00Z",
+      "batteryEndDate": null,
+      "batteryMilesLimit": null,
+      "batteryStartMileage": null
+    }
+  },
+  {
+    "documents": [
+      {
+        "documentId": 92117,
+        "vehicleId": 72017,
+        "documentType": "StockCoachCarDetail",
+        "name": "92117_Geely_Starray_StockCoachCarDetail_EN-US_2026-09-24.pdf",
+        "url": "https://carconnexapp.blob.core.windows.net/images/Production/vehicle/72017/document/92117_Geely_Starray_StockCoachCarDetail_EN-US_2026-09-24.pdf",
+        "isAvailableForPublic": true,
+        "language": "EN-US"
+      }
+    ],
+    "options": [
+      {
+        "id": 203,
+        "code": "AMBIENTL",
+        "name": "Éclairage ambiant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 205,
+        "code": "AUTOCLIMA",
+        "name": "Climatisation automatique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 207,
+        "code": "AUTDMIRR",
+        "name": "Rétroviseur électrochrome automatique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 210,
+        "code": "TAILGELC",
+        "name": "Hayon électrique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 214,
+        "code": "HEADUP",
+        "name": "Affichage tête haute",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 215,
+        "code": "HTDWINDS",
+        "name": "Pare-brise chauffant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 216,
+        "code": "HILLHOLD",
+        "name": "Aide au maintien en côte",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 217,
+        "code": "KYLSENT",
+        "name": "Système d'accès sans clé",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 218,
+        "code": "KYLSSTA",
+        "name": "Démarrage sans clé",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 220,
+        "code": "MIRELEAD",
+        "name": "Rétroviseurs à réglage électrique",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 223,
+        "code": "STDRIELE",
+        "name": "Siège conducteur réglable électriquement",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 224,
+        "code": "STDRIMEM",
+        "name": "Siège conducteur à réglage électrique avec mémoire",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 225,
+        "code": "STHEATF",
+        "name": "Siège chauffant avant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 229,
+        "code": "STVENTF",
+        "name": "Ventilation des sièges avant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 230,
+        "code": "STFROELE",
+        "name": "Sièges avant réglables électriquement",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 237,
+        "code": "RAINSENS",
+        "name": "Capteur de pluie",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 246,
+        "code": "STRWHLHE",
+        "name": "Volant chauffant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 250,
+        "code": "GLSSRFOP",
+        "name": "Toit en verre coulissant",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 253,
+        "code": "WRLSCHAR",
+        "name": "Chargement sans fil",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      },
+      {
+        "id": 269,
+        "code": "ELECPARK",
+        "name": "Frein de stationnement électronique",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 281,
+        "code": "LGHTSAUT",
+        "name": "Lumières automatiques",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 284,
+        "code": "LEDLIGHTS",
+        "name": "Phares LED",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 288,
+        "code": "CMRA360",
+        "name": "Caméra de recul 360°",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 291,
+        "code": "PRKASSF",
+        "name": "Capteur d'aide au stationnement avant",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 292,
+        "code": "PRKASSR",
+        "name": "Capteur d'aide au stationnement arrière",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 298,
+        "code": "TIREMONI",
+        "name": "Surveillance de la pression des pneus",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 299,
+        "code": "TRACTION",
+        "name": "Contrôle de traction",
+        "optionTypeCode": "SAFETY",
+        "optionTypeName": "Safety"
+      },
+      {
+        "id": 313,
+        "code": "STRWHLMU",
+        "name": "Volant multifonctionnel",
+        "optionTypeCode": "INFOTAIN",
+        "optionTypeName": "Infotainment"
+      },
+      {
+        "id": 329,
+        "code": "ALORIM",
+        "name": "Jantes en alliage",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 338,
+        "code": "ROOFRACK",
+        "name": "Bars de toit",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 348,
+        "code": "TINTEDWI",
+        "name": "Vitres surteintées",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 371,
+        "code": "ALORIM19",
+        "name": "Jantes en alliage de 19 pouces",
+        "optionTypeCode": "EXTRAS",
+        "optionTypeName": "Extras"
+      },
+      {
+        "id": 378,
+        "code": "MIRELEFO",
+        "name": "Rétroviseurs électriques rabattables",
+        "optionTypeCode": "COMFORT",
+        "optionTypeName": "Comfort"
+      }
+    ],
+    "equipments": [
+      {
+        "name": "Maintien automatique (AVH)",
+        "originalName": "Maintien automatique (AVH)",
+        "language": "FR"
+      },
+      {
+        "name": "Système d'aide à la conduite de niveau L2",
+        "originalName": "Système d'aide à la conduite de niveau L2",
+        "language": "FR"
+      },
+      {
+        "name": "Accès et démarrage sans clé",
+        "originalName": "Accès et démarrage sans clé",
+        "language": "FR"
+      },
+      {
+        "name": "Volant chauffant, multifonction gainé de revêtement synthétique",
+        "originalName": "Volant chauffant, multifonction gainé de revêtement synthétique",
+        "language": "FR"
+      },
+      {
+        "name": "Barres de toit",
+        "originalName": "Barres de toit",
+        "language": "FR"
+      },
+      {
+        "name": "Système de contrôle de traction Geely (G-TCS)",
+        "originalName": "Système de contrôle de traction Geely (G-TCS)",
+        "language": "FR"
+      },
+      {
+        "name": "Système d'infodivertissement FLYME AUTO",
+        "originalName": "Système d'infodivertissement FLYME AUTO",
+        "language": "FR"
+      },
+      {
+        "name": "Rétroviseur intérieur électrochrome",
+        "originalName": "Rétroviseur intérieur électrochrome",
+        "language": "FR"
+      },
+      {
+        "name": "Jantes alliage 19\"",
+        "originalName": "Jantes alliage 19\"",
+        "language": "FR"
+      },
+      {
+        "name": "Revêtement de siège en revêtement synthétique perforé",
+        "originalName": "Revêtement de siège en revêtement synthétique perforé",
+        "language": "FR"
+      },
+      {
+        "name": "Affichage tête haute sur pare-brise (W-HUD)",
+        "originalName": "Affichage tête haute sur pare-brise (W-HUD)",
+        "language": "FR"
+      },
+      {
+        "name": "Sièges avant chauffants/ventilés",
+        "originalName": "Sièges avant chauffants/ventilés",
+        "language": "FR"
+      },
+      {
+        "name": "Système de surveillance de pression des pneus avec affichage numérique (TPMS)",
+        "originalName": "Système de surveillance de pression des pneus avec affichage numérique (TPMS)",
+        "language": "FR"
+      },
+      {
+        "name": "Système audio FLYME SOUND 16 HP",
+        "originalName": "Système audio FLYME SOUND 16 HP",
+        "language": "FR"
+      },
+      {
+        "name": "Siège passager électrique 4 directions",
+        "originalName": "Siège passager électrique 4 directions",
+        "language": "FR"
+      },
+      {
+        "name": "Radars de stationnement avant et arrière avec Vue panoramique 360°",
+        "originalName": "Radars de stationnement avant et arrière avec Vue panoramique 360°",
+        "language": "FR"
+      },
+      {
+        "name": "Phares automatiques full LED",
+        "originalName": "Phares automatiques full LED",
+        "language": "FR"
+      },
+      {
+        "name": "Vitres arrière et pare-brise teintés",
+        "originalName": "Vitres arrière et pare-brise teintés",
+        "language": "FR"
+      },
+      {
+        "name": "Climatisation automatique",
+        "originalName": "Climatisation automatique",
+        "language": "FR"
+      },
+      {
+        "name": "Hayon électrique",
+        "originalName": "Hayon électrique",
+        "language": "FR"
+      },
+      {
+        "name": "Essuie-glaces automatiques avec détecteur de pluie",
+        "originalName": "Essuie-glaces automatiques avec détecteur de pluie",
+        "language": "FR"
+      },
+      {
+        "name": "Rétroviseurs extérieurs électriques et rabattables",
+        "originalName": "Rétroviseurs extérieurs électriques et rabattables",
+        "language": "FR"
+      },
+      {
+        "name": "Feux arrière full LED",
+        "originalName": "Feux arrière full LED",
+        "language": "FR"
+      },
+      {
+        "name": "Chauffage et dégivrage pare-brise avant/arrière",
+        "originalName": "Chauffage et dégivrage pare-brise avant/arrière",
+        "language": "FR"
+      },
+      {
+        "name": "Système de freinage multi-collision (PIB)",
+        "originalName": "Système de freinage multi-collision (PIB)",
+        "language": "FR"
+      },
+      {
+        "name": "Chargeur téléphone sans fil",
+        "originalName": "Chargeur téléphone sans fil",
+        "language": "FR"
+      },
+      {
+        "name": "Siège conducteur électrique 6 directions avec fonction mémoire",
+        "originalName": "Siège conducteur électrique 6 directions avec fonction mémoire",
+        "language": "FR"
+      },
+      {
+        "name": "Toit panoramique ouvrant avec store électrique",
+        "originalName": "Toit panoramique ouvrant avec store électrique",
+        "language": "FR"
+      },
+      {
+        "name": "Planche de bord en revêtement synthétique",
+        "originalName": "Planche de bord en revêtement synthétique",
+        "language": "FR"
+      },
+      {
+        "name": "Frein de stationnement électronique (EPB)",
+        "originalName": "Frein de stationnement électronique (EPB)",
+        "language": "FR"
+      },
+      {
+        "name": "Éclairage d'ambiance 256 couleurs",
+        "originalName": "Éclairage d'ambiance 256 couleurs",
+        "language": "FR"
+      },
+      {
+        "name": "Système de surveillance du conducteur (DMS)",
+        "originalName": "Système de surveillance du conducteur (DMS)",
+        "language": "FR"
+      },
+      {
+        "name": "Autonomie électrique : 136km / Autonomie combinée : 1055km",
+        "originalName": "Autonomie électrique : 136km / Autonomie combinée : 1055km",
+        "language": "FR"
+      }
+    ],
+    "damages": [],
+    "id": 72017,
+    "externalReference": "GLI00097735",
+    "vin": "LB3P11SD5TH372026",
+    "licencePlate": null,
+    "availability": "STOCK",
+    "lastUpdatedDate": "2026-09-24T00:00:00+00:00",
+    "generalInfo": {
+      "make": "Geely",
+      "makeCode": "GEELY",
+      "model": "Starray",
+      "modelCode": "STARRAY",
+      "finish": "MAX+",
+      "mileage": 10,
+      "vehicleCondition": "Pre-registered",
+      "vehicleConditionCode": "PREREGI",
+      "vehicleDescription": "MAX+ EM-i 262ch",
+      "marginCar": false,
+      "t1Vehicle": false,
+      "eur1Vehicle": false,
+      "damageRepairCost": null
+    },
+    "pricing": {
+      "additionalCosts": [],
+      "price": {
+        "price": 26900,
+        "cataloguePriceDto": {
+          "catalogueInternalPriceBe": null,
+          "catalogueOptionPriceBe": null,
+          "catalogueInternalPriceDe": null,
+          "catalogueOptionPriceDe": null,
+          "catalogueInternalPriceFr": null,
+          "catalogueOptionPriceFr": null,
+          "catalogueTrimPrice": null,
+          "catalogueOptionsPrice": null
+        }
+      }
+    },
+    "body": {
+      "name": "SUV / Off-Road",
+      "code": "SUVOF",
+      "vehicleType": "Passenger car",
+      "vehicleTypeCode": "PASSENGE",
+      "doors": 5,
+      "color": {
+        "name": "White",
+        "code": "WHITE",
+        "factoryCode": "Alpine White",
+        "hex": null,
+        "cmyk": null,
+        "metallicColor": false
+      },
+      "booth": {
+        "volumeLitersMin": null,
+        "volumeLitersMax": 528
+      },
+      "dimension": {
+        "heightCm": 1685,
+        "lengthCm": 4740,
+        "widthCm": 1905,
+        "wheelbaseCm": 2755
+      },
+      "weight": {
+        "emptyKg": 1815,
+        "maxKg": null
+      }
+    },
+    "engine": {
+      "fuelType": "Plug-in Hybrid Gasoline",
+      "fuelTypeCode": "PLINGAS",
+      "isHybrid": true,
+      "description": "EM-i 262ch",
+      "cylinderCapacityCm3": 1499,
+      "cylinderCapacityLiter": "1,5",
+      "cylinders": null,
+      "powerKw": 73,
+      "powerHp": 100,
+      "fiscalHp": null,
+      "kwCombustionEngine": null,
+      "kwElectricalEngine": null,
+      "electricRangeWltpKm": null,
+      "batterCheckProviderName": null,
+      "batteryStateOfHealth": null,
+      "electricRangeUrbanWltp": null,
+      "batteryCapacityKwH": null,
+      "chargingCapacityKw": null,
+      "fastChargeCapacityKw": null,
+      "fastChargeCapacity": null,
+      "onboardChargerType": null,
+      "onboardChargerTypeCode": null,
+      "consumption": {
+        "wltpWeightedCombined": null,
+        "wltpCombined": 1.6,
+        "wltpLow": null,
+        "wltpHigh": null,
+        "wltpMedium": null,
+        "wltpExtraHigh": null
+      },
+      "emission": {
+        "emissionStandard": "Euro 6",
+        "emissionStandardCode": "EURO6",
+        "emissionText": null,
+        "emissionTextCode": null,
+        "nedc": null,
+        "wltp": 36
+      }
+    },
+    "gearbox": {
+      "gearbox": "Automatic",
+      "gearboxCode": "AUTOMATI",
+      "gears": 1,
+      "driveTrain": "Front",
+      "driveTrainCode": "FRONT"
+    },
+    "interior": {
+      "seats": 5,
+      "color": {
+        "name": "Brown",
+        "code": "BROWN",
+        "factoryCode": null,
+        "hex": null,
+        "cmyk": null,
+        "metallicColor": null
+      },
+      "upholstery": "Part leather",
+      "upholsteryCode": "PARTLEA"
+    },
+    "administration": {
+      "estimatedDate": null,
+      "producedForCountry": null,
+      "producedForCountryCode": null,
+      "originCountry": "Belgium",
+      "originCountryCode": "BE",
+      "forbiddenCountryCodes": [],
+      "currentLocation": {
+        "country": "Belgium",
+        "countryCode": "BE",
+        "city": "Tienen",
+        "zipCode": "3300"
+      },
+      "documents": [
+        {
+          "code": "REGISTRA",
+          "name": "RegistrationIncluded"
+        }
+      ],
+      "accessories": []
+    },
+    "warranty": {
+      "firstRegistrationDate": "2026-09-01T22:00:00Z",
+      "registrationCountry": "Belgium",
+      "registrationCountryCode": "BE",
+      "active": false,
+      "startDate": "2026-09-01T22:00:00Z",
+      "endDate": null,
+      "lengthMonths": null,
+      "milesLimit": null,
+      "batteryStartDate": "2026-09-01T22:00:00Z",
+      "batteryEndDate": null,
+      "batteryMilesLimit": null,
+      "batteryStartMileage": null
+    }
+  }
+]

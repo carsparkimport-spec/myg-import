@@ -82,7 +82,7 @@ export default function EuropeLanding() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3.5">
             <Link
-              href="/eu/contact"
+              href="/eu/stock"
               className="rounded-lg bg-red-600 px-6 py-3 font-bold text-white shadow-[0_5px_22px_rgba(220,38,38,0.27)] transition-colors hover:bg-red-700"
             >
               Lancer ma recherche
