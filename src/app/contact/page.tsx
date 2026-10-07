@@ -15,7 +15,7 @@ export default function ContactPage() {
     const name = (form.elements.namedItem('name') as HTMLInputElement).value;
     const email = (form.elements.namedItem('email') as HTMLInputElement).value;
     const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value;
-    window.location.href = `mailto:contact@myg-import.com?subject=Contact de ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nEmail de réponse : ' + email)}`;
+    window.location.href = `mailto:m.guilloux@myg-import.com?subject=Contact de ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nEmail de réponse : ' + email)}`;
     setSent(true);
   }
 
@@ -65,11 +65,11 @@ export default function ContactPage() {
                 <ChevronRight className="w-5 h-5 opacity-60 group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="mailto:contact@myg-import.com"
+                href="mailto:m.guilloux@myg-import.com"
                 className="flex items-center gap-4 bg-[#151515] hover:bg-[#1e1e1e] border border-white/10 text-white rounded-xl px-6 py-4 font-bold transition-all group"
               >
                 <Mail className="w-6 h-6 flex-shrink-0 text-red-400" />
-                <span className="flex-1">contact@myg-import.com</span>
+                <span className="flex-1">m.guilloux@myg-import.com</span>
                 <ChevronRight className="w-5 h-5 opacity-60 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
