@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep production builds from overwriting the running preview's compiled files.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   images: {
     formats: ["image/webp", "image/avif"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

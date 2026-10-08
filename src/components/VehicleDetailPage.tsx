@@ -34,6 +34,18 @@ function formatNum(n: number) {
   return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 }
 
+// \u2500\u2500 Grille de caract\u00e9ristiques standard (ordre d'affichage homog\u00e8ne) \u2500\u2500
+const SPEC_SECTIONS: [string, string[]][] = [
+  ['Motorisation', ['Motorisation', 'Cylindr\u00e9e', 'Puissance', 'Couple', 'Bo\u00eete', 'Transmission', '0-100 km/h', 'Vitesse max']],
+  ['\u00c9nergie & recharge', ['Batterie', 'Autonomie \u00e9lectrique', 'Autonomie totale', 'Consommation', '\u00c9missions CO\u2082', 'Recharge AC', 'Recharge DC', 'Chargeur embarqu\u00e9', 'V2L']],
+  ['Dimensions & capacit\u00e9s', ['Carrosserie', 'Portes', 'Places', 'Dimensions', 'Empattement', 'Poids', 'Coffre', 'Jantes', 'Pneus']],
+  ['Habitacle & couleurs', ['Sellerie', 'Couleur int\u00e9rieur', 'Couleurs disponibles']],
+  ['Garanties & entretien', ['Garantie g\u00e9n\u00e9rale', 'Garantie moteur', 'Garantie batterie', 'Garantie carrosserie', 'Entretien']],
+  ['Disponibilit\u00e9', ['Origine', '1re immatriculation', 'Livraison']],
+];
+const SPEC_LABELS: string[] = SPEC_SECTIONS.flatMap(([, labels]) => labels);
+const EQUIP_GROUPS: string[] = ['Ext\u00e9rieur', 'Int\u00e9rieur', 'Confort & \u00e9quipements', 'Multim\u00e9dia', 'S\u00e9curit\u00e9 & ADAS', 'Modes de conduite', '\u00c9quipements'];
+
 function formatPrice(price: number) {
   return formatNum(price) + '\u00a0€';
 }
@@ -56,9 +68,28 @@ export default function VehicleDetailPage({ vehicle }: Props) {
       : []),
   ];
 
-  const detailEntries = vehicle.details
-    ? Object.entries(vehicle.details).filter(([, v]) => v != null)
-    : [];
+  // ── Schéma canonique : même ordre de specs pour toutes les fiches ──
+  const details = (vehicle.details ?? {}) as Record<string, Primitive>;
+  const has = (k: string) => details[k] != null && String(details[k]).trim() !== '';
+
+  const specSections = SPEC_SECTIONS
+    .map(([title, labels]) => ({
+      title,
+      rows: labels.filter(has).map((l) => [l, details[l]] as [string, Primitive]),
+    }))
+    .filter((s) => s.rows.length > 0);
+
+  // Caractéristiques présentes mais hors schéma (jamais perdues) → section "Autres"
+  const known = new Set<string>([...SPEC_LABELS, ...EQUIP_GROUPS]);
+  const autresRows = Object.entries(details).filter(
+    ([k, v]) => !known.has(k) && v != null && String(v).trim() !== ''
+  ) as [string, Primitive][];
+  if (autresRows.length) specSections.push({ title: 'Autres caractéristiques', rows: autresRows });
+
+  const equipGroups = EQUIP_GROUPS.filter(has).map((group) => ({
+    group,
+    items: String(details[group]).split(/[;\n]+/).map((s) => s.trim()).filter(Boolean),
+  })).filter((g) => g.items.length > 0);
 
   const goLeft = () => setActiveIndex((i) => (i - 1 + images.length) % images.length);
   const goRight = () => setActiveIndex((i) => (i + 1) % images.length);
@@ -221,53 +252,49 @@ export default function VehicleDetailPage({ vehicle }: Props) {
               </section>
             )}
 
-            {/* Équipements section */}
-            {(() => {
-              const equipEntry = detailEntries.find(([label]) =>
-                label.toLowerCase() === 'équipements' || label.toLowerCase() === 'options'
-              );
-              if (!equipEntry || typeof equipEntry[1] !== 'string') return null;
-              const items = equipEntry[1].split(/[;\n]+/).map(s => s.trim()).filter(Boolean);
-              if (!items.length) return null;
-              return (
-                <section>
-                  <h2 className="text-xl font-bold border-b border-white/10 pb-3 mb-4">Équipements & Options</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {items.map((item, i) => (
-                      <div key={i} className="flex items-start gap-2.5 bg-[#151515] border border-white/5 rounded-lg px-4 py-2.5 text-sm text-gray-200">
-                        <Check className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              );
-            })()}
-
-            {/* Detailed specs table (without équipements) */}
-            {detailEntries.filter(([label]) => label.toLowerCase() !== 'équipements' && label.toLowerCase() !== 'options').length > 0 && (
+            {/* Spécifications détaillées — grille standard, groupée par sections */}
+            {specSections.length > 0 && (
               <section>
                 <h2 className="text-xl font-bold border-b border-white/10 pb-3 mb-4">Spécifications détaillées</h2>
-                <div className="rounded-xl overflow-hidden border border-white/10 bg-[#111]">
-                  {detailEntries
-                    .filter(([label]) => label.toLowerCase() !== 'équipements' && label.toLowerCase() !== 'options')
-                    .map(([label, value], idx) => (
-                      <div
-                        key={label}
-                        className={`px-5 py-4 text-sm border-b border-white/5 last:border-0 grid grid-cols-[35%_1fr] gap-4 items-start ${idx % 2 === 0 ? '' : 'bg-[#181818]'}`}
-                      >
-                        <span className="text-gray-400 font-medium">{label}</span>
-                        {String(value ?? '').includes(';') ? (
-                          <ul className="text-white font-semibold list-none space-y-1">
-                            {String(value ?? '').split(';').map((item, i) => (
-                              <li key={i}><span className="text-gray-500 mr-1.5">·</span>{item.trim()}</li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <span className="text-white font-semibold"><span className="text-gray-500 mr-1.5">·</span>{String(value ?? '')}</span>
-                        )}
+                <div className="space-y-6">
+                  {specSections.map(({ title, rows }) => (
+                    <div key={title}>
+                      <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">{title}</h3>
+                      <div className="rounded-xl overflow-hidden border border-white/10 bg-[#111]">
+                        {rows.map(([label, value], idx) => (
+                          <div
+                            key={label}
+                            className={`px-5 py-4 text-sm border-b border-white/5 last:border-0 grid grid-cols-[40%_1fr] gap-4 items-start ${idx % 2 === 0 ? '' : 'bg-[#181818]'}`}
+                          >
+                            <span className="text-gray-400 font-medium">{label}</span>
+                            <span className="text-white font-semibold">{String(value ?? '')}</span>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Équipements — groupés par rubrique */}
+            {equipGroups.length > 0 && (
+              <section>
+                <h2 className="text-xl font-bold border-b border-white/10 pb-3 mb-4">Équipements &amp; Options</h2>
+                <div className="space-y-6">
+                  {equipGroups.map(({ group, items }) => (
+                    <div key={group}>
+                      <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-2">{group}</h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {items.map((item, i) => (
+                          <div key={i} className="flex items-start gap-2.5 bg-[#151515] border border-white/5 rounded-lg px-4 py-2.5 text-sm text-gray-200">
+                            <Check className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                            {item}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </section>
             )}
