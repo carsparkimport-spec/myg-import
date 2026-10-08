@@ -1,10 +1,11 @@
 'use client';
 
 import Layout from '@/components/Layout';
+import BelgianRegistrationCalculator from '@/components/BelgianRegistrationCalculator';
+import type { BelgianRegion } from '@/lib/belgian-registration';
 import { useEffect, useMemo, useState } from 'react';
 
 type Country = 'France' | 'Belgique';
-type BeRegion = 'Flandre' | 'Wallonie' | 'Bruxelles';
 
 // Prix du cheval fiscal (indicatif 2025 – facile à mettre à jour)
 // Source à vérifier localement avant mise en prod.
@@ -77,8 +78,7 @@ export default function SimulateurEUPage() {
   const [isLargeFamily, setIsLargeFamily] = useState<boolean>(false); // ≥3 enfants (conditions légales)
   const [isDisabledExemption, setIsDisabledExemption] = useState<boolean>(false); // Exonérations handicap/TPMR
 
-  // Belgique inputs (placeholder)
-  const [beRegion, setBeRegion] = useState<BeRegion>('Wallonie');
+  const [beRegion, setBeRegion] = useState<BelgianRegion>('Wallonie');
 
   const regionData = FR_REGION_DATA[region];
   const frChevalRate = regionData?.rate ?? 46.15;
@@ -150,8 +150,8 @@ export default function SimulateurEUPage() {
           <div className="inline-block bg-white/85 backdrop-blur-sm rounded-xl px-6 py-5 ring-1 ring-black/10 shadow-lg text-center">
             <h1 className="text-3xl md:text-4xl font-bold text-black mb-2 leading-snug">Simulateur de coût (EU)</h1>
             <p className="text-black/80 leading-relaxed">
-              Calculez le coût estimatif de la carte grise et du malus CO₂. Données indicatives, à confirmer selon la
-              réglementation en vigueur.
+              Estimez les frais d’immatriculation en France ou les taxes régionales en Belgique.
+              Données indicatives, à confirmer auprès de l’administration compétente.
             </p>
           </div>
         </div>
@@ -181,8 +181,8 @@ export default function SimulateurEUPage() {
           <h2 className="text-xl md:text-2xl font-bold text-white/95 mb-4"><span aria-hidden="true" className="mr-2">🌍</span>1. Pays et barème</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm mb-1 text-gray-100 font-medium">Pays</label>
-              <select value={country} onChange={(e) => setCountry(e.target.value as Country)} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
+              <label htmlFor="simulator-country" className="block text-sm mb-1 text-gray-100 font-medium">Pays</label>
+              <select id="simulator-country" value={country} onChange={(e) => setCountry(e.target.value as Country)} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
                 <option>France</option>
                 <option>Belgique</option>
               </select>
@@ -233,8 +233,8 @@ export default function SimulateurEUPage() {
             )}
             {country === 'Belgique' && (
               <div>
-                <label className="block text-sm mb-1 text-gray-100 font-medium">Région (BE)</label>
-                <select value={beRegion} onChange={(e) => setBeRegion(e.target.value as BeRegion)} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
+                <label htmlFor="simulator-be-region" className="block text-sm mb-1 text-gray-100 font-medium">Région de résidence (Belgique)</label>
+                <select id="simulator-be-region" value={beRegion} onChange={(e) => setBeRegion(e.target.value as BelgianRegion)} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600">
                   <option>Wallonie</option>
                   <option>Flandre</option>
                   <option>Bruxelles</option>
@@ -323,11 +323,8 @@ export default function SimulateurEUPage() {
           )}
 
           {country === 'Belgique' && (
-            <div className="mt-6 rounded-lg bg-white text-black p-4 border border-gray-300 shadow-md">
-              <div className="text-sm text-gray-800">
-                Calcul BE à affiner selon la région (TMC/BIV et taxe de circulation). Pour l’instant, aucune taxe CO₂ n’est ajoutée ici.
-                Dites‑moi les règles exactes que vous souhaitez appliquer par région et je l’intègre.
-              </div>
+            <div className="mt-6">
+              <BelgianRegistrationCalculator region={beRegion} />
             </div>
           )}
 
@@ -358,9 +355,9 @@ export default function SimulateurEUPage() {
             </div>
           )}
 
-          <div className="mt-6 text-xs text-gray-200">
+          {country === 'France' && <div className="mt-6 text-xs text-gray-200">
             Estimations indicatives. Les barèmes CO₂ et poids, ainsi que le prix du cheval fiscal, peuvent évoluer. Exonérations/abattements possibles (ex. familles nombreuses, véhicules spécifiques). Confirmez toujours le montant officiel avant décision.
-          </div>
+          </div>}
         </div>
       </div>
     </Layout>
