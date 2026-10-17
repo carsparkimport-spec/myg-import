@@ -9,8 +9,9 @@ import {
   type BelgianInput,
   type BelgianRegion,
 } from '@/lib/belgian-registration';
+import type { BelgianVehiclePrefill } from '@/lib/belgian-vehicle-prefill';
 
-type Props = { region: BelgianRegion };
+type Props = { region: BelgianRegion; initialValues?: BelgianVehiclePrefill };
 type FuelChoice = BelgianFuel | '';
 type Reduction = 'none' | 'large' | 'single';
 
@@ -53,16 +54,18 @@ function Field({
 const controlClass =
   'min-h-11 w-full rounded-xl border border-[#d7e0da] bg-[#fffefa] px-3.5 py-2.5 text-[15px] text-[#18342b] shadow-[0_1px_2px_rgba(22,54,43,.03)] outline-none transition focus:border-[#36775a] focus:ring-4 focus:ring-[#36775a]/10 disabled:cursor-not-allowed disabled:bg-[#f1f3ef] disabled:text-[#87918b]';
 
-export default function BelgianRegistrationCalculator({ region }: Props) {
-  const [fuel, setFuel] = useState<FuelChoice>('');
-  const [kw, setKw] = useState('');
-  const [fiscalHp, setFiscalHp] = useState('');
-  const [co2, setCo2] = useState('');
-  const [co2Standard, setCo2Standard] = useState<'WLTP' | 'NEDC'>('WLTP');
-  const [mma, setMma] = useState('');
-  const [euro, setEuro] = useState('');
+export default function BelgianRegistrationCalculator({ region, initialValues = {} }: Props) {
+  const [fuel, setFuel] = useState<FuelChoice>(initialValues.fuel ?? '');
+  const [kw, setKw] = useState(initialValues.kw ?? '');
+  const [fiscalHp, setFiscalHp] = useState(initialValues.fiscalHp ?? '');
+  const [generalCo2, setGeneralCo2] = useState(initialValues.co2 ?? '');
+  const [generalStandard, setGeneralStandard] = useState<'WLTP' | 'NEDC'>(initialValues.co2Standard ?? 'WLTP');
+  const [walloonCo2, setWalloonCo2] = useState(initialValues.walloonHybridCo2 ?? '');
+  const [walloonStandard, setWalloonStandard] = useState<'WLTP' | 'NEDC'>(initialValues.walloonHybridStandard ?? 'WLTP');
+  const [mma, setMma] = useState(initialValues.mma ?? '');
+  const [euro, setEuro] = useState(initialValues.euro ?? '');
   const [particleFilter, setParticleFilter] = useState(false);
-  const [firstRegistration, setFirstRegistration] = useState('');
+  const [firstRegistration, setFirstRegistration] = useState(initialValues.firstRegistration ?? '');
   const [registration, setRegistration] = useState(() => new Date().toISOString().slice(0, 10));
   const [additionalCosts, setAdditionalCosts] = useState('0');
   const [reduction, setReduction] = useState<Reduction>('none');
@@ -70,6 +73,10 @@ export default function BelgianRegistrationCalculator({ region }: Props) {
 
   const isElectric = fuel === 'electrique' || fuel === 'hydrogene';
   const isHybrid = fuel === 'hybride-essence' || fuel === 'hybride-diesel';
+  // The Walloon non-weighted hybrid value must never reuse the ordinary stock CO2.
+  const useWalloonCo2 = region === 'Wallonie' && isHybrid;
+  const co2Standard = useWalloonCo2 ? walloonStandard : generalStandard;
+  const setCo2Standard = useWalloonCo2 ? setWalloonStandard : setGeneralStandard;
   const isDiesel = fuel === 'diesel' || fuel === 'hybride-diesel';
   const needsKw = !isElectric || region === 'Wallonie';
   const needsHp = !isElectric;
@@ -78,6 +85,15 @@ export default function BelgianRegistrationCalculator({ region }: Props) {
   const needsEuro = !isElectric && region === 'Flandre';
   const isFlemishModern = firstRegistration !== '' && Number(firstRegistration.slice(0, 4)) >= 2021;
   const effectiveStandard = region === 'Flandre' ? (isFlemishModern ? 'WLTP' : 'NEDC') : co2Standard;
+  const co2 = useWalloonCo2 ? walloonCo2
+    : region === 'Flandre' && effectiveStandard !== generalStandard ? '' : generalCo2;
+  const setCo2 = (value: string) => {
+    if (useWalloonCo2) setWalloonCo2(value);
+    else {
+      setGeneralCo2(value);
+      setGeneralStandard(effectiveStandard);
+    }
+  };
 
   const result = useMemo(() => {
     const input: BelgianInput = {
@@ -126,9 +142,7 @@ export default function BelgianRegistrationCalculator({ region }: Props) {
 
   const handleFirstRegistration = (value: string) => {
     setFirstRegistration(value);
-    if (region === 'Flandre' && value) {
-      setCo2Standard(Number(value.slice(0, 4)) >= 2021 ? 'WLTP' : 'NEDC');
-    }
+    // Changing the date must not relabel existing WLTP emissions as NEDC (or vice versa).
   };
 
   return (

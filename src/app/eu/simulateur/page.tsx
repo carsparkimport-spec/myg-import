@@ -3,7 +3,10 @@
 import Layout from '@/components/Layout';
 import BelgianRegistrationCalculator from '@/components/BelgianRegistrationCalculator';
 import type { BelgianRegion } from '@/lib/belgian-registration';
-import { useEffect, useMemo, useState } from 'react';
+import { getBelgianVehiclePrefill, type BelgianVehiclePrefill } from '@/lib/belgian-vehicle-prefill';
+import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 
 type Country = 'France' | 'Belgique';
 
@@ -62,8 +65,46 @@ function computeFrenchMalus(co2: number, table: Array<{ g: number; amount: numbe
   return amount;
 }
 
-export default function SimulateurEUPage() {
-  const [country, setCountry] = useState<Country>('France');
+function Simulator() {
+  const vehicleId = useSearchParams().get('vehicle');
+  const [stockVehicle, setStockVehicle] = useState<{
+    id: string; name: string; values: BelgianVehiclePrefill;
+  } | null>(null);
+  const [stockError, setStockError] = useState('');
+  const [country, setCountry] = useState<Country>(vehicleId ? 'Belgique' : 'France');
+  const loadingVehicle = Boolean(vehicleId && stockVehicle?.id !== vehicleId && !stockError);
+
+  useEffect(() => {
+    setStockVehicle(null);
+    setStockError('');
+    if (!vehicleId) return;
+    setCountry('Belgique');
+    const controller = new AbortController();
+    async function loadVehicle() {
+      try {
+        const response = await fetch('/api/vehicles', { signal: controller.signal });
+        if (!response.ok) throw new Error('stock');
+        const vehicles: { id: string; make: string; model: string; fuel?: unknown; details?: unknown }[] = await response.json();
+        if (controller.signal.aborted) return;
+        const vehicle = vehicles.find((item) => item.id === vehicleId);
+        if (!vehicle) {
+          setStockError('Cette annonce n’est plus disponible. Vous pouvez compléter le simulateur manuellement.');
+          return;
+        }
+        setStockVehicle({
+          id: vehicle.id,
+          name: `${vehicle.make} ${vehicle.model}`,
+          values: getBelgianVehiclePrefill(vehicle),
+        });
+      } catch {
+        if (!controller.signal.aborted) {
+          setStockError('Impossible de charger les caractéristiques de l’annonce. Vous pouvez compléter le simulateur manuellement.');
+        }
+      }
+    }
+    void loadVehicle();
+    return () => controller.abort();
+  }, [vehicleId]);
   const [frMalusTable, setFrMalusTable] = useState<Array<{ g: number; amount: number }>>(FALLBACK_FR_MALUS_2025);
   const [malusYear, setMalusYear] = useState<'2025' | '2026'>('2025');
 
@@ -324,7 +365,25 @@ export default function SimulateurEUPage() {
 
           {country === 'Belgique' && (
             <div className="mt-6">
-              <BelgianRegistrationCalculator region={beRegion} />
+              {loadingVehicle ? (
+                <p role="status" className="rounded-xl bg-white/10 p-4 text-white">Chargement des caractéristiques de l’annonce…</p>
+              ) : (
+                <>
+                  {stockError && <p role="alert" className="mb-4 rounded-xl bg-white/10 p-4 text-white">{stockError}</p>}
+                  {stockVehicle?.id === vehicleId && stockVehicle && (
+                    <div className="mb-4 rounded-xl bg-white/10 p-4 text-sm text-white">
+                      <p className="font-semibold">Simulation pour {stockVehicle.name}</p>
+                      <p className="mt-1">Seules les données connues et compatibles ont été reprises. Vérifiez-les sur les documents du véhicule et complétez les champs manquants, notamment les CV belges, la MMA F1 et le CO₂ combiné simple non pondéré pour un PHEV en Wallonie. Aucune conversion des CV français n’est effectuée.</p>
+                      <Link className="mt-2 inline-block underline" href={`/eu/voiture/${encodeURIComponent(stockVehicle.id)}`}>Retour à l’annonce</Link>
+                    </div>
+                  )}
+                  <BelgianRegistrationCalculator
+                    key={vehicleId ?? 'manual'}
+                    region={beRegion}
+                    initialValues={stockVehicle?.id === vehicleId ? stockVehicle?.values : undefined}
+                  />
+                </>
+              )}
             </div>
           )}
 
@@ -361,6 +420,14 @@ export default function SimulateurEUPage() {
         </div>
       </div>
     </Layout>
+  );
+}
+
+export default function SimulateurEUPage() {
+  return (
+    <Suspense fallback={<Layout><p className="px-6 py-28 text-white" role="status">Chargement du simulateur…</p></Layout>}>
+      <Simulator />
+    </Suspense>
   );
 }
 
