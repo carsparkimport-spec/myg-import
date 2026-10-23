@@ -3,67 +3,13 @@
 import Layout from '@/components/Layout';
 import BelgianRegistrationCalculator from '@/components/BelgianRegistrationCalculator';
 import type { BelgianRegion } from '@/lib/belgian-registration';
+import { FR_REGION_DATA, FR_VALID_FROM, FR_VALID_UNTIL, calculateFrenchRegistration, type FrenchInput, type FrenchMotor } from '@/lib/french-registration';
 import { getBelgianVehiclePrefill, type BelgianVehiclePrefill } from '@/lib/belgian-vehicle-prefill';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 
 type Country = 'France' | 'Belgique';
-
-// Prix du cheval fiscal (indicatif 2025 – facile à mettre à jour)
-// Source à vérifier localement avant mise en prod.
-const FR_REGION_DATA: Record<string, { rate: number; departments: string[] }> = {
-  'Auvergne‑Rhône‑Alpes': { rate: 43.00, departments: ['01','03','07','15','26','38','42','43','63','69','73','74'] },
-  'Bourgogne‑Franche‑Comté': { rate: 51.00, departments: ['21','25','39','58','70','71','89','90'] },
-  'Bretagne': { rate: 55.00, departments: ['22','29','35','56'] },
-  'Centre‑Val de Loire': { rate: 49.80, departments: ['18','28','36','37','41','45'] },
-  'Corse': { rate: 27.00, departments: ['2A','2B'] },
-  'Grand Est': { rate: 48.00, departments: ['08','10','51','52','54','55','57','67','68','88'] },
-  'Hauts‑de‑France': { rate: 42.00, departments: ['02','59','60','62','80'] },
-  'Île‑de‑France': { rate: 46.15, departments: ['75','77','78','91','92','93','94','95'] },
-  'Normandie': { rate: 46.00, departments: ['14','27','50','61','76'] },
-  'Nouvelle‑Aquitaine': { rate: 45.00, departments: ['16','17','19','23','24','33','40','47','64','79','86','87'] },
-  'Occitanie': { rate: 44.00, departments: ['09','11','12','30','31','32','34','46','48','65','66','81','82'] },
-  'Pays de la Loire': { rate: 48.00, departments: ['44','49','53','72','85'] },
-  'Provence‑Alpes‑Côte d’Azur': { rate: 51.20, departments: ['04','05','06','13','83','84'] },
-};
-
-// Barème malus CO2 2025 (structure éditable). Les valeurs ci‑dessous sont indicatives.
-// Pour une exactitude parfaite, remplacez par le barème officiel WLTP (g → €).
-const FALLBACK_FR_MALUS_2025: Array<{ g: number; amount: number }> = [
-  { g: 113, amount: 50 },
-  { g: 114, amount: 75 },
-  { g: 115, amount: 100 },
-  { g: 120, amount: 210 },
-  { g: 125, amount: 450 },
-  { g: 130, amount: 900 },
-  { g: 135, amount: 1700 },
-  { g: 140, amount: 2600 },
-  { g: 145, amount: 4000 },
-  { g: 150, amount: 6000 },
-  { g: 155, amount: 9000 },
-  { g: 160, amount: 13000 },
-  { g: 165, amount: 18000 },
-  { g: 170, amount: 24000 },
-  { g: 175, amount: 31000 },
-  { g: 180, amount: 40000 },
-  { g: 185, amount: 50000 },
-  { g: 190, amount: 60000 },
-  { g: 192, amount: 70000 }, // plafond indicatif
-];
-
-function computeFrenchMalus(co2: number, table: Array<{ g: number; amount: number }>): number {
-  if (!isFinite(co2) || co2 <= 0) return 0;
-  let amount = 0;
-  for (const step of table) {
-    if (co2 >= step.g) {
-      amount = step.amount;
-    } else {
-      break;
-    }
-  }
-  return amount;
-}
 
 function Simulator() {
   const vehicleId = useSearchParams().get('vehicle');
@@ -105,82 +51,30 @@ function Simulator() {
     void loadVehicle();
     return () => controller.abort();
   }, [vehicleId]);
-  const [frMalusTable, setFrMalusTable] = useState<Array<{ g: number; amount: number }>>(FALLBACK_FR_MALUS_2025);
-  const [malusYear, setMalusYear] = useState<'2025' | '2026'>('2025');
-
   // France inputs
+  const [firstRegistration, setFirstRegistration] = useState(() => new Date().toISOString().slice(0,10));
+  const [registration, setRegistration] = useState(() => new Date().toISOString().slice(0,10));
+  const [co2Standard, setCo2Standard] = useState<FrenchInput['co2Standard']>('WLTP');
   const [region, setRegion] = useState<string>('Île‑de‑France');
   const [department, setDepartment] = useState<string>('75'); // affichage, ne change pas le taux
   const [cv, setCv] = useState<number>(7); // chevaux fiscaux
   const [co2, setCo2] = useState<number>(135); // g/km WLTP
   const [weightKg, setWeightKg] = useState<number>(1500); // masse en ordre de marche (kg)
-  const [inclureMalus, setInclureMalus] = useState<boolean>(true);
-  const [motor, setMotor] = useState<'Thermique/Hybride' | 'Hybride rechargeable (PHEV)' | 'Électrique/Hydrogène' | 'Flex‑fuel E85'>('Thermique/Hybride');
+  const [motor, setMotor] = useState<FrenchMotor>('Thermique');
+  const [phevLongRange, setPhevLongRange] = useState(false);
+  const [familyChildren, setFamilyChildren] = useState(3);
   const [isLargeFamily, setIsLargeFamily] = useState<boolean>(false); // ≥3 enfants (conditions légales)
   const [isDisabledExemption, setIsDisabledExemption] = useState<boolean>(false); // Exonérations handicap/TPMR
 
   const [beRegion, setBeRegion] = useState<BelgianRegion>('Wallonie');
 
-  const regionData = FR_REGION_DATA[region];
-  const frChevalRate = regionData?.rate ?? 46.15;
-  const frTaxeRegionale = useMemo(() => Math.max(0, cv) * frChevalRate, [cv, frChevalRate]);
-  const frTaxesFixes = 11 + 2.76; // taxe de gestion + redevance d’acheminement
-  // Abattements/exonérations CO₂ (simplifiés)
-  const co2Effective = Math.max(0, co2 - (isLargeFamily ? 20 : 0));
-  let frMalus = inclureMalus ? computeFrenchMalus(co2Effective, frMalusTable) : 0;
-  if (motor === 'Flex‑fuel E85') frMalus = Math.round(frMalus * 0.6); // réduction 40% E85
-  if (motor === 'Électrique/Hydrogène' || isDisabledExemption) frMalus = 0; // exonération
-
-  // Taxe au poids France (simplifiée)
-  function computeFrenchWeightTax(year: '2025' | '2026', wKg: number): number {
-    const base = Math.max(0, Math.floor(wKg || 0));
-    if (motor === 'Électrique/Hydrogène' || isDisabledExemption) return 0;
-    const abatement = (motor === 'Hybride rechargeable (PHEV)' ? 200 : 0) + (isLargeFamily ? 200 : 0);
-    const w = Math.max(0, base - abatement);
-    if (year === '2025') {
-      // 2025: seuil 1600 kg, 10 €/kg au‑dessus
-      const excess = Math.max(0, w - 1600);
-      return excess * 10;
-    }
-    // 2026 (provisoire): seuil 1500 kg, barème progressif
-    let remaining = Math.max(0, w - 1500);
-    let total = 0;
-    const step = (size: number, rate: number) => {
-      const take = Math.min(remaining, size);
-      remaining -= take;
-      return take * rate;
-    };
-    total += step(200, 10);  // 1500–1699
-    total += step(100, 15);  // 1700–1799
-    total += step(100, 20);  // 1800–1899
-    total += step(100, 25);  // 1900–1999
-    if (remaining > 0) total += remaining * 30; // ≥2000
-    return total;
-  }
-  const frPoids = computeFrenchWeightTax(malusYear, weightKg);
-  const frTotal = frTaxeRegionale + frTaxesFixes + frMalus + frPoids;
-
-  // Load malus table from a static JSON if provided at /data/malus_fr_<year>.json
-  useEffect(() => {
-    let cancelled = false;
-    async function loadMalus() {
-      try {
-        const res = await fetch(`/data/malus_fr_${malusYear}.json`, { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const table: Array<{ g: number; amount: number }> = Array.isArray(data) ? data : [];
-        if (table.length > 0 && !cancelled) {
-          // Ensure sorted by g ascending
-          table.sort((a, b) => a.g - b.g);
-          setFrMalusTable(table);
-        }
-      } catch {
-        // keep fallback
-      }
-    }
-    loadMalus();
-    return () => { cancelled = true; };
-  }, [malusYear]);
+  const frChevalRate = FR_REGION_DATA[region].rate;
+  const frResult = calculateFrenchRegistration({
+    firstRegistration, registration, region, cv, co2, weightKg, motor, phevLongRange, co2Standard,
+    familyChildren: isLargeFamily ? familyChildren : 0, disabled: isDisabledExemption,
+  });
+  const malusYear = frResult.ok ? frResult.scheduleYear : null;
+  const money = (value: number | undefined) => value === undefined ? 'Non calculable' : value.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
   return (
     <Layout mainClassName="bg-transparent">
@@ -203,16 +97,18 @@ function Simulator() {
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <div className="text-sm text-gray-700">Total estimé</div>
-                  <div className="text-3xl md:text-4xl font-extrabold tracking-tight">{frTotal.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</div>
+                  <div className="text-3xl md:text-4xl font-extrabold tracking-tight">{money(frResult.ok ? frResult.total : undefined)}</div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <span className="text-xs px-2 py-1 rounded-full bg-gray-100 ring-1 ring-gray-200">Barème {malusYear}{malusYear === '2026' ? ' provisoire' : ''}</span>
+                  <span className="text-xs px-2 py-1 rounded-full bg-gray-100 ring-1 ring-gray-200">Malus {malusYear ?? 'exonéré / hors périmètre'}</span>
                   <span className="text-xs px-2 py-1 rounded-full bg-gray-100 ring-1 ring-gray-200">{region}</span>
                   <span className="text-xs px-2 py-1 rounded-full bg-gray-100 ring-1 ring-gray-200">Dept {department}</span>
                 </div>
               </div>
               <div className="mt-3 text-xs text-gray-600">
                 Inclus: taxe régionale, taxes fixes, malus CO₂ et taxe au poids.
+                <p className="mt-1">Tarifs régionaux : du 01/04/2026 au 31/12/2026. Sources vérifiées le 17/10/2026. Barème malus déterminé par la première immatriculation.</p>
+                {!frResult.ok && <ul role="alert" className="mt-2 text-red-800">{frResult.errors.map(error => <li key={error}>{error}</li>)}</ul>}
               </div>
             </div>
           </div>
@@ -230,17 +126,8 @@ function Simulator() {
             </div>
             {country === 'France' && (
               <div>
-                <label className="block text-sm mb-1 text-gray-100 font-medium">Année du barème</label>
-                <div className="flex items-center gap-2">
-                  <select
-                    value={malusYear}
-                    onChange={(e) => setMalusYear(e.target.value as '2025' | '2026')}
-                    className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600"
-                  >
-                    <option value="2025">2025</option>
-                    <option value="2026">2026 (provisoire)</option>
-                  </select>
-                </div>
+                <label htmlFor="fr-registration" className="block text-sm mb-1 text-gray-100 font-medium">Immatriculation prévue en France</label>
+                <input id="fr-registration" type="date" min={FR_VALID_FROM} max={FR_VALID_UNTIL} value={registration} onChange={e => setRegistration(e.target.value)} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300" />
               </div>
             )}
             {country === 'France' && (
@@ -286,7 +173,21 @@ function Simulator() {
 
           {country === 'France' && (
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <h3 className="md:col-span-3 text-lg md:text-xl font-bold text-white/95"><span aria-hidden="true" className="mr-2">🚗</span>2. Calcul France — barème {malusYear}{malusYear === '2026' ? ' (provisoire)' : ''}</h3>
+              <h3 className="md:col-span-3 text-lg md:text-xl font-bold text-white/95"><span aria-hidden="true" className="mr-2">🚗</span>2. Calcul France — malus {malusYear ?? 'exonéré / hors périmètre'}</h3>
+              <div className="md:col-span-3">
+                <label htmlFor="fr-first-registration" className="block text-sm mb-1 text-gray-100 font-medium">Première immatriculation (à l’étranger pour un import)</label>
+                <input id="fr-first-registration" type="date" max={registration} value={firstRegistration} onChange={e => setFirstRegistration(e.target.value)} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300" />
+                <p className="text-xs mt-1">Voitures particulières réceptionnées UE, CO₂ WLTP, première immatriculation 2021–2026. Avant 2015 : malus nul. Pour 2015–2020, NEDC, absence de réception UE ou véhicule transformé, utilisez le simulateur officiel ci-dessous.</p>
+                {frResult.ok && <p className="text-xs mt-1">Ancienneté : {frResult.months} mois (mois commencé compris) · Décote import : {frResult.depreciation} % sur les malus. Le plafond cumulé dépend du barème d’origine.</p>}
+              </div>
+              <div>
+                <label htmlFor="fr-standard" className="block text-sm mb-1 text-gray-100 font-medium">Réception et norme CO₂</label>
+                <select id="fr-standard" value={co2Standard} onChange={e => setCo2Standard(e.target.value as FrenchInput['co2Standard'])} className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300">
+                  <option value="WLTP">Réception UE · WLTP</option>
+                  <option value="NEDC">Réception UE · NEDC (non couvert)</option>
+                  <option value="non-UE">Sans réception UE (non couvert)</option>
+                </select>
+              </div>
               <div>
                 <label className="block text-sm mb-1 text-gray-100 font-medium">Motorisation</label>
                 <select
@@ -294,11 +195,13 @@ function Simulator() {
                   onChange={(e) => setMotor(e.target.value as typeof motor)}
                   className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600"
                 >
-                  <option>Thermique/Hybride</option>
+                  <option>Thermique</option>
+                  <option>Hybride non rechargeable</option>
                   <option>Hybride rechargeable (PHEV)</option>
                   <option>Électrique/Hydrogène</option>
                   <option>Flex‑fuel E85</option>
                 </select>
+                {motor === 'Hybride rechargeable (PHEV)' && <label className="mt-2 flex gap-2 text-xs"><input type="checkbox" checked={phevLongRange} onChange={e => setPhevLongRange(e.target.checked)} />Autonomie électrique urbaine homologuée strictement supérieure à 50 km</label>}
               </div>
               <div>
                 <label className="block text-sm mb-1 text-gray-100 font-medium">Chevaux fiscaux (CV)</label>
@@ -320,10 +223,6 @@ function Simulator() {
                   onChange={(e) => setCo2(Number(e.target.value) || 0)}
                   className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
-                <label className="mt-2 inline-flex items-center gap-2 text-sm text-gray-100">
-                  <input type="checkbox" checked={inclureMalus} onChange={(e) => setInclureMalus(e.target.checked)} />
-                  Inclure le malus CO₂
-                </label>
               </div>
               <div>
                 <label className="block text-sm mb-1 text-gray-100 font-medium">Poids (kg — masse en ordre de marche)</label>
@@ -334,7 +233,7 @@ function Simulator() {
                   onChange={(e) => setWeightKg(Number(e.target.value) || 0)}
                   className="w-full rounded-lg px-3 py-2 bg-white text-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600"
                 />
-                <div className="text-xs text-gray-200 mt-1">Taxe au poids: seuil {malusYear === '2025' ? '1600' : '1500'} kg{malusYear === '2026' ? ' (progressive)' : ''}</div>
+                <div className="text-xs text-gray-200 mt-1">Masse case G. Barème progressif dès 1 500 kg en 2026, 1 600 kg en 2024–2025, 1 800 kg en 2022–2023. Pas de taxe masse avant 2022.</div>
               </div>
               <div className="md:col-span-3">
                 <fieldset className="rounded-lg border border-white/30 p-3">
@@ -350,14 +249,15 @@ function Simulator() {
                     </label>
                   </div>
                   <div className="text-[11px] text-gray-300 mt-2">
-                    Simplifié: -20 g CO₂ (famille nombreuse), réduction 40% E85, -200 kg poids (PHEV et famille nombreuse), exonération EV/H₂ et handicap. Les conditions légales détaillées s’appliquent.
+                    E85 : -40 % des émissions si ≤ 250 g/km, pas du montant. Hybrides : abattement masse selon l’année et l’autonomie (PHEV éligible : 200 kg dans la limite de 15 % depuis 2025). Familles : -20 g et -200 kg par enfant, sur remboursement uniquement, sous conditions (notamment véhicule ≥ 5 places et délai entre demandes). Électrique/hydrogène et handicap : exonération des malus, pas automatiquement de la taxe régionale.
                   </div>
+                  {isLargeFamily && <label className="mt-3 block text-sm">Nombre d’enfants à charge <input aria-label="Nombre d’enfants à charge" type="number" min={3} step={1} value={familyChildren} onChange={e => setFamilyChildren(Number(e.target.value))} className="ml-2 w-20 rounded bg-white p-2 text-black" /></label>}
                 </fieldset>
               </div>
               <div className="flex items-end">
                 <div className="w-full rounded-lg bg-white text-black p-3 border border-gray-300 shadow-md">
                   <div className="text-sm text-gray-700">Total estimé carte grise + malus + taxe poids</div>
-                  <div className="text-2xl font-extrabold">{frTotal.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</div>
+                  <div className="text-2xl font-extrabold">{money(frResult.ok ? frResult.total : undefined)}</div>
                 </div>
               </div>
             </div>
@@ -393,29 +293,34 @@ function Simulator() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
               <div className="rounded-lg bg-white text-black p-4 border border-gray-300 shadow-md">
                 <div className="font-semibold mb-1">Taxe régionale</div>
-                <div className="text-2xl font-extrabold">{frTaxeRegionale.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</div>
+                <div className="text-2xl font-extrabold">{money(frResult.ok ? frResult.regional : undefined)}</div>
               </div>
               <div className="rounded-lg bg-white text-black p-4 border border-gray-300 shadow-md">
                 <div className="font-semibold mb-1">Taxes fixes</div>
                 <div className="text-sm text-gray-700">Gestion 11,00 € + Acheminement 2,76 €</div>
-                <div className="text-2xl font-extrabold">{frTaxesFixes.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</div>
+                <div className="text-2xl font-extrabold">{money(frResult.ok ? frResult.fixed : undefined)}</div>
               </div>
               <div className="rounded-lg bg-white text-black p-4 border border-gray-300 shadow-md">
                 <div className="font-semibold mb-1">Malus CO₂</div>
-                <div className="text-sm text-gray-700">Barème {malusYear}{malusYear === '2026' ? ' (provisoire)' : ''}{motor === 'Flex‑fuel E85' ? ' · réduction 40% E85' : ''}{isLargeFamily ? ' · -20 g familles nombreuses' : ''}</div>
-                <div className="text-2xl font-extrabold">{frMalus.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</div>
+                <div className="text-sm text-gray-700">Barème d’origine {malusYear ?? 'exonération / non couvert'}, décote appliquée.</div>
+                <div className="text-2xl font-extrabold">{money(frResult.ok ? frResult.co2 : undefined)}</div>
               </div>
               <div className="rounded-lg bg-white text-black p-4 border border-gray-300 shadow-md">
                 <div className="font-semibold mb-1">Taxe au poids</div>
-                <div className="text-sm text-gray-700">Seuil {malusYear === '2025' ? '1600 kg · 10 €/kg' : '1500 kg · barème progressif'}</div>
-                <div className="text-2xl font-extrabold">{frPoids.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}</div>
+                <div className="text-sm text-gray-700">Après décote et plafonnement cumulé CO₂ + masse.</div>
+                <div className="text-2xl font-extrabold">{money(frResult.ok ? frResult.weight : undefined)}</div>
               </div>
               </div>
+              {frResult.ok && isLargeFamily && <div className="mt-4 rounded-lg bg-white p-4 text-black">
+                <p>Remboursement famille nombreuse estimé : <strong>{money(frResult.refund)}</strong>.</p>
+                <p>Coût après remboursement : <strong>{money(frResult.afterRefund)}</strong>. Le total à payer à l’immatriculation reste {money(frResult.total)}. L’administration vérifie l’éligibilité.</p>
+              </div>}
             </div>
           )}
 
           {country === 'France' && <div className="mt-6 text-xs text-gray-200">
-            Estimations indicatives. Les barèmes CO₂ et poids, ainsi que le prix du cheval fiscal, peuvent évoluer. Exonérations/abattements possibles (ex. familles nombreuses, véhicules spécifiques). Confirmez toujours le montant officiel avant décision.
+            Estimation hors homologation, contrôle technique, douane, TVA et prestations. Taxes fixes : 11 € + 2,76 €. Taxe régionale arrondie à l’euro ; demi-tarif pour les voitures de plus de 10 ans ; réduction électrique/hydrogène de 50 % en Hauts-de-France sur la période couverte. Barèmes malus 2026 : du 01/01 au 31/12/2026 ; pour un import, barème à la première immatriculation (2024 jusqu’au 28/02/2025, puis 2025 dès le 01/03/2025). Aucun barème 2027 n’est présumé.
+            <p className="mt-2">Sources officielles vérifiées le 17/10/2026 : <a className="underline" href="https://www.service-public.gouv.fr/particuliers/actualites/A18021" target="_blank" rel="noopener noreferrer">tarifs régionaux</a> · <a className="underline" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35947" target="_blank" rel="noopener noreferrer">malus CO₂ et décote</a> · <a className="underline" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35950" target="_blank" rel="noopener noreferrer">malus masse</a> · <a className="underline" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35951" target="_blank" rel="noopener noreferrer">familles nombreuses</a> · <a className="underline" href="https://www.service-public.gouv.fr/simulateur/calcul/cout-certificat-immatriculation" target="_blank" rel="noopener noreferrer">simulateur officiel (autres cas)</a>.</p>
           </div>}
         </div>
       </div>
