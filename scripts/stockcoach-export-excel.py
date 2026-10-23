@@ -13,6 +13,7 @@ Onglets :
                   evolution (Nouveau / Deja connu / Prix modifie) ; la colonne
                   "Prix de vente (EUR)" est pre-remplie pour les vehicules publies
                   et se relit avec scripts/stockcoach-import-prices.py
+  Options         une ligne par option et par vehicule (filtrable / tableau croise)
   Sortis du stock vehicules de notre catalogue absents du stock Stockcoach
   Resume          chiffres cles de l'evolution
   Statistiques    repartitions (origine, localisation, pays interdits, documents...)
@@ -27,9 +28,11 @@ import datetime
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 from openpyxl import Workbook
 from openpyxl.styles import Font
@@ -49,6 +52,8 @@ ACCESSORIES = {
     "SinglePhaseChargingCableSocket": "Câble de charge monophasé (prise domestique)",
     "ThreePhaseChargingCable": "Câble de charge triphasé",
 }
+OPTION_TYPES = {"Comfort": "Confort", "Safety": "Sécurité", "Infotainment": "Multimédia", "Extras": "Extras"}
+CELL_MAX = 32000  # limite Excel : 32 767 caracteres par cellule
 CONDITIONS = {"New": "Neuf", "Pre-registered": "0 km / Immatriculé", "Used": "Occasion"}
 
 
@@ -75,7 +80,25 @@ def fetch_stock():
         total_pages = res.get("totalPages") or 1
         print(f"  page {page}/{total_pages}")
         page += 1
-    return [v for v in vehicles if v.get("availability") == "STOCK"]
+    stock = [v for v in vehicles if v.get("availability") == "STOCK"]
+    print(f"  options de {len(stock)} vehicules...")
+    with ThreadPoolExecutor(8) as pool:
+        details = list(pool.map(lambda v: detail(v["id"], token), stock))
+    # 404 : vehicule sorti du stock entre la lecture de la liste et celle de sa fiche
+    stock = [v for v, d in zip(stock, details) if d is not None]
+    for v, d in zip(stock, [d for d in details if d is not None]):
+        for key in ("options", "equipments", "damages"):
+            v[key] = d.get(key) or []
+    return stock
+
+
+def detail(vehicle_id, token):
+    try:
+        return api(f"/v1/Vehicle/{vehicle_id}", token)
+    except urllib.error.HTTPError as err:
+        if err.code == 404:
+            return None
+        raise
 
 
 def date(value):
@@ -104,6 +127,18 @@ def evolution(v, known):
     return "Déjà connu", k.get("price")
 
 
+def joined(values):
+    text = ", ".join(values)
+    return text if len(text) <= CELL_MAX else text[:CELL_MAX] + "..."
+
+
+def options_by_type(v):
+    groups = {label: [] for label in OPTION_TYPES.values()}
+    for o in v.get("options") or []:
+        groups.setdefault(OPTION_TYPES.get(o.get("optionTypeName"), o.get("optionTypeName") or "Autre"), []).append(o.get("name"))
+    return groups
+
+
 def row(v, known, prices):
     g, e, gb = v.get("generalInfo") or {}, v.get("engine") or {}, v.get("gearbox") or {}
     w, a = v.get("warranty") or {}, v.get("administration") or {}
@@ -111,6 +146,9 @@ def row(v, known, prices):
     forbidden = a.get("forbiddenCountryCodes") or []
     status, old_price = evolution(v, known)
     sid = str(v.get("id"))
+    catalogue = (v.get("pricing") or {}).get("price", {}).get("cataloguePriceDto") or {}
+    color = (v.get("body") or {}).get("color") or {}
+    options = options_by_type(v)
     return {
         "ID source": v.get("id"),
         "Évolution": status,
@@ -130,6 +168,17 @@ def row(v, known, prices):
         "Pays d'immatriculation": w.get("registrationCountry"),
         "Prix Stockcoach (EUR)": (v.get("pricing") or {}).get("price", {}).get("price"),
         "Ancien prix Stockcoach (EUR)": old_price if status == "Prix modifié" else None,
+        "Prix catalogue finition (EUR)": catalogue.get("catalogueTrimPrice"),
+        "Prix catalogue options (EUR)": catalogue.get("catalogueOptionsPrice"),
+        "Coût réparation dégâts (EUR)": g.get("damageRepairCost"),
+        "Dégâts": len(v.get("damages") or []),
+        "Couleur": color.get("name"),
+        "Couleur constructeur": color.get("factoryCode"),
+        "Peinture métallisée": "Oui" if color.get("metallicColor") else "Non",
+        "Sellerie": (v.get("interior") or {}).get("upholstery"),
+        "Nb options": len(v.get("options") or []),
+        **{f"Options {label}": joined(names) for label, names in options.items()},
+        "Équipements constructeur": joined(e.get("name") or e.get("originalName") or "" for e in v.get("equipments") or []),
         "Pays d'origine": a.get("originCountry"),
         "Code pays d'origine": a.get("originCountryCode"),
         "Vente interdite en France": "Oui" if "FR" in forbidden else "Non",
@@ -176,6 +225,14 @@ def main():
             if isinstance(c.value, datetime.date):
                 c.number_format = "DD/MM/YYYY"
 
+    option_rows = [[v.get("id"), v.get("vin"), (v.get("generalInfo") or {}).get("make"), (v.get("generalInfo") or {}).get("model"),
+                    (v.get("generalInfo") or {}).get("finish"), (v.get("pricing") or {}).get("price", {}).get("price"),
+                    OPTION_TYPES.get(o.get("optionTypeName"), o.get("optionTypeName")), o.get("name")]
+                   for v in vehicles for o in v.get("options") or []]
+    ws = wb.create_sheet("Options")
+    write_sheet(ws, ["ID source", "VIN", "Marque", "Modèle", "Finition", "Prix Stockcoach (EUR)", "Catégorie", "Option"], option_rows)
+    ws.auto_filter.ref = ws.dimensions
+
     current_ids = {str(v.get("id")) for v in vehicles}
     gone = [k for sid, k in known.items() if sid not in current_ids]
     gone_rows = [[k["_sourceId"], k.get("_vin"), k.get("make"), k.get("model"), k.get("year"), k.get("mileage"),
@@ -209,6 +266,7 @@ def main():
         ("Accessoires", Counter(ACCESSORIES.get(d["name"], d["name"]) for a in admins for d in a.get("accessories") or [])),
         ("Évolution", evo),
         ("État", Counter(r["État"] for r in rows)),
+        ("Option", Counter(o.get("name") for v in vehicles for o in v.get("options") or [])),
         ("Marque", Counter(r["Marque"] for r in rows)),
     ]
     stats = []

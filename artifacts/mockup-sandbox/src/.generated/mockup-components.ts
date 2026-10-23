@@ -153,9 +153,9 @@ export const modules: ModuleMap = {
   "./components/mockups/eu-home-copy-mCJeAitX-copy-ofDqtO_t-copy-ph2UpOYc/Showroom.tsx": () => import("../components/mockups/eu-home-copy-mCJeAitX-copy-ofDqtO_t-copy-ph2UpOYc/Showroom.tsx"),
   "./components/mockups/eu-home-copy-mCJeAitX-copy-ofDqtO_t-copy-ph2UpOYc/StockFirst.tsx": () => import("../components/mockups/eu-home-copy-mCJeAitX-copy-ofDqtO_t-copy-ph2UpOYc/StockFirst.tsx"),
   "./components/mockups/eu-home-fullscreen/EuHomeFullscreen.tsx": () => import("../components/mockups/eu-home-fullscreen/EuHomeFullscreen.tsx"),
+  "./components/mockups/eu-home-guided/EuHomeGuided.tsx": () => import("../components/mockups/eu-home-guided/EuHomeGuided.tsx"),
   "./components/mockups/homepage/CinematicSplit.tsx": () => import("../components/mockups/homepage/CinematicSplit.tsx"),
   "./components/mockups/homepage/PremiumDark.tsx": () => import("../components/mockups/homepage/PremiumDark.tsx"),
   "./components/mockups/homepage/VehicleDetail.tsx": () => import("../components/mockups/homepage/VehicleDetail.tsx"),
-  "./components/mockups/eu-home-guided/EuHomeGuided.tsx": () => import("../components/mockups/eu-home-guided/EuHomeGuided.tsx"),
   "./components/mockups/luxembourg-summer-canopy/LuxembourgSummerCanopy.tsx": () => import("../components/mockups/luxembourg-summer-canopy/LuxembourgSummerCanopy.tsx")
 };
