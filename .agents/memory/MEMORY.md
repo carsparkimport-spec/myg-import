@@ -4,3 +4,4 @@
 - [Isolation des compilations Next.js](next-build-isolation.md) — ne pas partager les fichiers générés entre aperçu actif et compilation de production.
 - [Fiscalité automobile belge](belgian-tax-sources.md) — vérifier les barèmes et décotes auprès des administrations; certains tableaux tiers contredisent les sources officielles.
 - [Sources fiscales françaises](french-tax-sources.md) — les tableaux administratifs peuvent contenir des coquilles ; recouper les seuils et les dates propres à chaque taxe.
+- [Photos StockCoach](stockcoach-photo-identity.md) — une galerie accessible ne prouve pas la disponibilité du véhicule; confirmer la couleur constructeur avant de classer les photos.
