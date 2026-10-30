@@ -12,6 +12,13 @@ interface Review {
 
 const reviews: Review[] = [
   {
+    name: 'Jonathan Taveira',
+    rating: 5,
+    text: 'Vendeur très professionnel, il a été très réactif et disponible à tout moment, je recommande. Véhicule conforme aux attentes.',
+    source: 'Google',
+    date: 'Octobre 2026',
+  },
+  {
     name: 'Tom Flick',
     rating: 5,
     text: 'Quand un vendeur de voitures est passionné d\'automobile et souhaite vous proposer des véhicules d\'occasion rigoureusement contrôlés, qu\'il s\'agisse de modèles standards ou de voitures de sport, vous aurez le privilège de négocier avec MYG. Merci Mathieu Guilloux',
