@@ -12,11 +12,11 @@ interface Vehicle {
   make: string;
   model: string;
   trim?: string;
-  year: number;
-  mileage: number;
+  year: number | null;
+  mileage: number | null;
   transmission: string;
   fuel?: string;
-  price: number;
+  price: number | null;
   priceNote?: string;
   description: string;
   images: string[];
@@ -59,10 +59,10 @@ export default function VehicleDetailPage({ vehicle }: Props) {
   const isNeuf = vehicle.status?.toLowerCase() === 'neuf';
 
   const quickSpecs = [
-    { label: 'Kilométrage', value: `${formatNum(vehicle.mileage)}\u00a0km` },
+    ...(vehicle.mileage != null ? [{ label: 'Kilométrage', value: `${formatNum(vehicle.mileage)}\u00a0km` }] : []),
     { label: 'Boîte', value: vehicle.transmission },
     ...(vehicle.fuel ? [{ label: 'Carburant', value: vehicle.fuel }] : []),
-    { label: 'Année', value: String(vehicle.year) },
+    ...(vehicle.year != null ? [{ label: 'Année', value: String(vehicle.year) }] : []),
     ...(vehicle.colors && vehicle.colors.length > 0
       ? [{ label: 'Couleurs', value: vehicle.colors.join(' · ') }]
       : []),
@@ -168,8 +168,10 @@ export default function VehicleDetailPage({ vehicle }: Props) {
             <div>
               <div className="flex items-center gap-2 text-gray-400 text-sm font-medium tracking-wide mb-1 uppercase">
                 <span>{vehicle.make}</span>
-                <span className="w-1 h-1 rounded-full bg-gray-600 inline-block" />
-                <span>{vehicle.year}</span>
+                {vehicle.year != null && <>
+                  <span className="w-1 h-1 rounded-full bg-gray-600 inline-block" />
+                  <span>{vehicle.year}</span>
+                </>}
               </div>
               <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-white leading-tight">
                 {vehicle.model}
@@ -177,7 +179,9 @@ export default function VehicleDetailPage({ vehicle }: Props) {
             </div>
             <div className="text-left md:text-right">
               <div className="text-4xl md:text-5xl font-bold tracking-tighter text-white mb-1">
-                {formatPrice(vehicle.price)} <span className="text-xl md:text-2xl font-medium text-white/60">TTC</span>
+                {vehicle.price != null
+                  ? <>{formatPrice(vehicle.price)} <span className="text-xl md:text-2xl font-medium text-white/60">TTC</span></>
+                  : (isVendu ? 'Véhicule vendu' : 'Prix sur demande')}
               </div>
               {vehicle.details?.['Livraison'] && (
                 <p className="text-sm font-semibold text-red-400 tracking-wide">
@@ -306,28 +310,30 @@ export default function VehicleDetailPage({ vehicle }: Props) {
               <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
               <div className="mb-7">
-                <div className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">Prix total</div>
-                <div className="text-4xl font-bold text-white mb-1.5 tracking-tight">{formatPrice(vehicle.price)} <span className="text-2xl font-semibold text-gray-400">TTC</span></div>
+                <div className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1">{vehicle.price != null ? 'Prix total' : 'Disponibilité'}</div>
+                <div className="text-4xl font-bold text-white mb-1.5 tracking-tight">{vehicle.price != null
+                  ? <>{formatPrice(vehicle.price)} <span className="text-2xl font-semibold text-gray-400">TTC</span></>
+                  : (isVendu ? 'Véhicule vendu' : 'Prix sur demande')}</div>
               </div>
 
               <div className="space-y-3">
-                <Link
+                {!isVendu && <Link
                   href={`/eu/simulateur?vehicle=${encodeURIComponent(vehicle.id)}`}
                   className="w-full border border-white/20 hover:bg-white/10 text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2"
                 >
                   Simuler l’immatriculation en Belgique
                   <ChevronRight className="w-5 h-5 shrink-0" />
-                </Link>
+                </Link>}
                 <Link
                   href="/jp/contact"
                   className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(220,38,38,0.2)] hover:shadow-[0_0_30px_rgba(220,38,38,0.35)]"
                 >
-                  Je suis intéressé
+                  {isVendu ? 'Trouver un véhicule similaire' : 'Je suis intéressé'}
                   <ChevronRight className="w-5 h-5" />
                 </Link>
 
                 <a
-                  href={`https://wa.me/352661408330?text=Bonjour,%20je%20suis%20intéressé%20par%20le%20véhicule%20${encodeURIComponent(vehicle.make + ' ' + vehicle.model)}`}
+                  href={`https://wa.me/352661408330?text=${encodeURIComponent(isVendu ? `Bonjour, je recherche un véhicule similaire à votre ${vehicle.make} ${vehicle.model} vendu.` : `Bonjour, je suis intéressé par le véhicule ${vehicle.make} ${vehicle.model}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-4 px-6 rounded-xl transition-all flex items-center justify-center gap-2"

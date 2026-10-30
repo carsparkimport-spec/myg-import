@@ -105,6 +105,14 @@ function frEquipments(raw: unknown): unknown {
     .join(';');
 }
 
+// Photos servies via le relais /photos (src/app/photos) pour ne pas exposer l'hebergeur Stockcoach
+const PHOTO_ORIGIN = /^https:\/\/carconnexapp\.blob\.core\.windows\.net\/images\/Production\/vehicle\//;
+
+function relayImages(raw: unknown): unknown {
+  if (!Array.isArray(raw)) return raw;
+  return raw.map(u => (typeof u === 'string' ? u.replace(PHOTO_ORIGIN, '/photos/') : u));
+}
+
 function normalizeStockcoach(raw: Record<string, unknown>): SiteVehicle {
   // Champs internes (VIN, identifiants fournisseur) : jamais exposes au public
   const { _vin, _source, _sourceId, ...v } = raw;
@@ -115,6 +123,7 @@ function normalizeStockcoach(raw: Record<string, unknown>): SiteVehicle {
     make: normalizeMake(String(v.make ?? '')),
     model: frText(v.model),
     description: frText(v.description),
+    images: relayImages(v.images),
     fuel: FUEL[String(v.fuel)] ?? v.fuel,
     transmission: translateGearbox(v.transmission),
     details: {

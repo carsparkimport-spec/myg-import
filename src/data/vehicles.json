@@ -1,5 +1,27 @@
 [
   {
+    "id": "byd-seal-u-dm-i-boost-vendu",
+    "make": "BYD",
+    "model": "Seal U DM-i",
+    "baseModel": "Seal U",
+    "trim": "Boost",
+    "status": "Vendu",
+    "origin": "Europe",
+    "year": null,
+    "mileage": null,
+    "fuel": "Hybride rechargeable",
+    "transmission": "Automatique",
+    "price": null,
+    "featured": false,
+    "description": "BYD SEAL U DM-i finition Boost vendu par MYG Import. Ce véhicule n’est plus disponible à la vente.",
+    "images": [
+      "/images/vehicles/byd-seal-u-dm-i-boost-vendu/1.jpeg"
+    ],
+    "details": {
+      "Finition": "Boost"
+    }
+  },
+  {
     "id": "byd-dolphin-surf-comfort",
     "make": "BYD",
     "model": "Dolphin Surf",

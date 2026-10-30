@@ -11,11 +11,11 @@ interface Vehicle {
   id: string;
   make: string;
   model: string;
-  year: number;
-  mileage: number;
+  year: number | null;
+  mileage: number | null;
   transmission: string;
   fuel?: string;
-  price: number;
+  price: number | null;
   priceNote?: string;
   description: string;
   images: string[];
@@ -35,7 +35,7 @@ export async function generateMetadata(
     return { title: 'Véhicule introuvable' };
   }
 
-  const title = `${vehicle.make} ${vehicle.model} (${vehicle.year}) – ${vehicle.price.toLocaleString('fr-LU')} € TTC`;
+  const title = `${vehicle.make} ${vehicle.model}${vehicle.year != null ? ` (${vehicle.year})` : ''}${vehicle.price != null ? ` – ${vehicle.price.toLocaleString('fr-LU')} € TTC` : ''}${vehicle.status === 'Vendu' ? ' – Vendu' : ''}`;
   const description = vehicle.description;
   const image = vehicle.images?.[0];
 
