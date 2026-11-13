@@ -13,21 +13,26 @@
     "@octokit/rest": "^22.0.1",
     "@types/nodemailer": "^8.0.2",
     "lucide-react": "^1.14.0",
-    "mammoth": "^1.11.0",
-    "next": "15.0.8",
+    "mammoth": "^1.13.0",
+    "next": "^15.5.29",
     "nodemailer": "^10.5.0",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.0.8",
-    "tailwindcss": "^4",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "^8.5.32",
+    "minimatch@>=7 <11.0.1": "^11.0.8",
+    "@octokit/request": "10.0.14"
   }
 }
