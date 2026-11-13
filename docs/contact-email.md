@@ -65,7 +65,24 @@ Vérifie validation, injection, piège, origine, taille réelle, jetons entre
 instances, paramètres absents, refus, timeout, TLS, enveloppe, Reply-To et
 confirmation seulement après acceptation. Les transports sont simulés.
 
-## Validation réelle restante — ne pas annoncer une livraison de bout en bout avant
+## Validation réelle effectuée et contrôles de publication restants
+
+Le 2026-11-13 :
+
+- La connexion TLS et l'authentification OVHcloud ont réussi, sans envoi initial.
+- Après accord explicite, un unique test a été envoyé via `POST /api/contact`.
+- Le serveur SMTP a accepté le message ; le propriétaire a ensuite confirmé
+  sa réception **dans sa boîte de réception**, et non dans les indésirables.
+- Référence de test : `75ad3ae4-1ace-4a59-9e2e-9f2eb9ecd2fe`.
+- Le destinataire réel a donc été vérifié depuis l'aperçu. Le `Reply-To`
+  est couvert par les tests automatisés ; aucune réponse manuelle du
+  propriétaire n'a été vérifiée.
+- Les paramètres partagés et la présence des secrets nécessaires à la
+  production ont été vérifiés sans afficher leurs valeurs.
+- Aucune publication n'a été déclenchée par l'agent. Les quotas du compte
+  et le comportement de la version publique après publication restent à contrôler.
+
+Pour une future vérification :
 
 1. Confirmer l'hébergeur, la méthode d'authentification, l'expéditeur autorisé,
    ses quotas et les paramètres de production avec le propriétaire.
