@@ -80,3 +80,5 @@ timeoutMs = 120000
 [userenv]
 
 [userenv.shared]
+CONTACT_SMTP_HOST = "smtp.mail.ovh.net"
+CONTACT_SMTP_PORT = "465"

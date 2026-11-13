@@ -2,21 +2,83 @@
 
 import Layout from '@/components/Layout';
 import { useI18n } from '@/i18n/I18nProvider';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle, ChevronRight } from 'lucide-react';
 
 export default function ContactPage() {
   const { t } = useI18n();
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+  const [reference, setReference] = useState('');
+  const [formReady, setFormReady] = useState(false);
+  const token = useRef('');
+  const submitting = useRef(false);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const prepareForm = useCallback(async (signal?: AbortSignal) => {
+    setFormReady(false);
+    token.current = '';
+    try {
+      const response = await fetch('/api/contact', { cache: 'no-store', signal });
+      const data = await response.json();
+      if (!response.ok || typeof data.token !== 'string') {
+        throw new Error(data.error || 'Le formulaire est indisponible. Contactez-nous par téléphone ou WhatsApp.');
+      }
+      token.current = data.token;
+      setFormReady(true);
+    } catch (cause) {
+      if (!signal?.aborted) {
+        setError(cause instanceof Error ? cause.message : 'Impossible de préparer le formulaire. Contactez-nous par téléphone ou WhatsApp.');
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void prepareForm(controller.signal);
+    return () => controller.abort();
+  }, [prepareForm]);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
+    if (!token.current) {
+      setError('Le formulaire n’est pas disponible. Votre texte est conservé. Contactez-nous par téléphone ou WhatsApp.');
+      return;
+    }
     const form = e.currentTarget;
     const name = (form.elements.namedItem('name') as HTMLInputElement).value;
     const email = (form.elements.namedItem('email') as HTMLInputElement).value;
     const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value;
-    window.location.href = `mailto:m.guilloux@myg-import.com?subject=Contact de ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nEmail de réponse : ' + email)}`;
-    setSent(true);
+    const website = (form.elements.namedItem('website') as HTMLInputElement).value;
+    submitting.current = true;
+    setSending(true);
+    setError('');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 35_000);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message, website, token: token.current }),
+        signal: controller.signal,
+      });
+      const data = await response.json();
+      if (!response.ok || data.ok !== true || typeof data.reference !== 'string') {
+        if (data.code === 'invalid_form') void prepareForm();
+        throw new Error(data.error || 'L’envoi n’a pas pu être confirmé. Votre texte est conservé ; contactez-nous par téléphone ou WhatsApp.');
+      }
+      setReference(data.reference);
+      setSent(true);
+    } catch (cause) {
+      setError(controller.signal.aborted
+        ? 'La confirmation prend trop de temps. Votre texte est conservé. Pour éviter un doublon, contactez-nous par téléphone ou WhatsApp avant de réessayer.'
+        : cause instanceof Error ? cause.message : 'L’envoi n’a pas pu être confirmé. Votre texte est conservé ; contactez-nous par téléphone ou WhatsApp.');
+    } finally {
+      clearTimeout(timeout);
+      submitting.current = false;
+      setSending(false);
+    }
   }
 
   return (
@@ -114,50 +176,84 @@ export default function ContactPage() {
           {/* ── RIGHT – Form ── */}
           <div className="bg-[#151515] border border-white/5 rounded-2xl p-8">
             {sent ? (
-              <div className="flex flex-col items-center justify-center h-full text-center gap-4 py-12">
+              <div role="status" className="flex flex-col items-center justify-center h-full text-center gap-4 py-12">
                 <div className="text-5xl">✅</div>
-                <h2 className="text-2xl font-bold">Message envoyé !</h2>
-                <p className="text-gray-400">Nous vous répondrons dans les plus brefs délais.</p>
+                <h2 className="text-2xl font-bold">Message pris en charge</h2>
+                <p className="text-gray-400">Le service d’envoi a accepté votre message. Cela ne garantit pas encore sa réception dans notre boîte mail. Si vous restez sans réponse, contactez-nous par téléphone ou WhatsApp.</p>
+                <p className="text-xs text-gray-500 break-all">Référence : {reference}</p>
               </div>
             ) : (
               <>
                 <h2 className="text-xl font-bold mb-6">Envoyer un message</h2>
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={handleSubmit} aria-busy={sending} className="space-y-5">
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="contact-website">Laisser ce champ vide</label>
+                    <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                  </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-400 mb-1.5">{t('contact.name')}</label>
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-gray-400 mb-1.5">{t('contact.name')}</label>
                     <input
+                      id="contact-name"
                       name="name"
                       type="text"
                       required
+                      maxLength={120}
+                      autoComplete="name"
+                      readOnly={sending}
                       className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-colors"
                       placeholder="Votre nom"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-400 mb-1.5">{t('contact.email')}</label>
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-gray-400 mb-1.5">{t('contact.email')}</label>
                     <input
+                      id="contact-email"
                       name="email"
                       type="email"
                       required
+                      maxLength={254}
+                      autoComplete="email"
+                      readOnly={sending}
                       className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-colors"
                       placeholder="votre@email.com"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-400 mb-1.5">{t('contact.message')}</label>
+                    <label htmlFor="contact-message" className="block text-sm font-medium text-gray-400 mb-1.5">{t('contact.message')}</label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       rows={6}
                       required
+                      minLength={10}
+                      maxLength={5000}
+                      readOnly={sending}
                       className="w-full bg-[#0d0d0d] border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-colors resize-none"
                       placeholder="Décrivez votre projet ou votre question…"
                     />
                   </div>
+                  {error && (
+                    <div role="alert" className="rounded-xl border border-red-400/40 bg-red-950/30 p-4 text-sm text-red-200">
+                      <p>{error}</p>
+                      <p className="mt-2">
+                        <a href="tel:+352661408330" className="underline">Téléphoner</a>
+                        {' ou '}
+                        <a href="https://wa.me/352661408330" target="_blank" rel="noopener noreferrer" className="underline">écrire sur WhatsApp</a>.
+                      </p>
+                      {!formReady && !sending && (
+                        <button type="button" onClick={() => { setError(''); void prepareForm(); }} className="mt-2 underline">
+                          Réessayer de préparer le formulaire
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  <p className="text-xs text-gray-500">Message de 10 à 5 000 caractères. Une confirmation s’affichera uniquement après acceptation par le service d’envoi.</p>
                   <button
                     type="submit"
-                    className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(220,38,38,0.15)] hover:shadow-[0_0_30px_rgba(220,38,38,0.3)]"
+                    disabled={sending || !formReady}
+                    className="w-full bg-red-600 hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(220,38,38,0.15)] hover:shadow-[0_0_30px_rgba(220,38,38,0.3)]"
                   >
-                    {t('contact.send')}
+                    {sending ? 'Envoi en cours…' : !formReady && !error ? 'Préparation du formulaire…' : t('contact.send')}
                     <ChevronRight className="w-5 h-5" />
                   </button>
                 </form>
