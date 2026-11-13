@@ -5,3 +5,4 @@
 - [Fiscalité automobile belge](belgian-tax-sources.md) — vérifier les barèmes et décotes auprès des administrations; certains tableaux tiers contredisent les sources officielles.
 - [Sources fiscales françaises](french-tax-sources.md) — les tableaux administratifs peuvent contenir des coquilles ; recouper les seuils et les dates propres à chaque taxe.
 - [Photos StockCoach](stockcoach-photo-identity.md) — une galerie accessible ne prouve pas la disponibilité du véhicule; confirmer la couleur constructeur avant de classer les photos.
+- [Polices sans réseau à la compilation](local-font-builds.md) — conserver les polices dans le projet pour éviter les échecs du chargeur Google Fonts lors des publications.

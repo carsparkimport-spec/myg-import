@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
-import { Inter, Roboto_Mono, Oswald, Antonio } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { I18nProvider } from "@/i18n/I18nProvider";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const robotoMono = Roboto_Mono({ variable: "--font-roboto-mono", subsets: ["latin"] });
-const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const antonio = Antonio({ variable: "--font-antonio", subsets: ["latin"], weight: ["400", "600", "700"] });
+// Bundle the fonts: production builds must not depend on Google Fonts responses.
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2", variable: "--font-inter", weight: "100 900", display: "swap",
+});
+const robotoMono = localFont({
+  src: "./fonts/roboto-mono-latin.woff2", variable: "--font-roboto-mono", weight: "100 700", display: "swap",
+});
+const oswald = localFont({
+  src: "./fonts/oswald-latin.woff2", variable: "--font-oswald", weight: "200 700", display: "swap",
+});
+const antonio = localFont({
+  src: "./fonts/antonio-latin.woff2", variable: "--font-antonio", weight: "100 700", display: "swap",
+});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://myg-import.com";
 const OG_IMAGE = `${SITE_URL}/images/og/og-default.jpg`;
