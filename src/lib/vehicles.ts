@@ -149,7 +149,7 @@ export function getAllVehicles(): SiteVehicle[] {
   // Ne jamais réutiliser les photos d'une autre couleur pour les variantes.
   const overrides = vehicleOverrides as Record<string, {
     price: number;
-    variants: { id: string; model: string; color: string }[];
+    variants: { id: string; model: string; color: string; images: string[] }[];
   }>;
   return vehicles.flatMap(vehicle => {
     const override = overrides[vehicle.id];
@@ -165,7 +165,7 @@ export function getAllVehicles(): SiteVehicle[] {
         mileage: null,
         featured: false,
         featuredOrder: null,
-        images: ['/images/vehicles/photos-a-venir.svg'],
+        images: variant.images,
         details: {
           ...(vehicle.details as Record<string, unknown> ?? {}),
           Annee: '',
