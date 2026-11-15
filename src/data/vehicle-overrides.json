@@ -1,0 +1,17 @@
+{
+  "mg-mg3-luxury-881d1e61": {
+    "price": 19990,
+    "variants": [
+      {
+        "id": "mg-mg3-luxury-hampstead-grey",
+        "model": "MG3 Luxury — Hampstead Grey",
+        "color": "Hampstead Grey"
+      },
+      {
+        "id": "mg-mg3-luxury-pebble-black",
+        "model": "MG3 Luxury — Pebble Black",
+        "color": "Pebble Black"
+      }
+    ]
+  }
+}

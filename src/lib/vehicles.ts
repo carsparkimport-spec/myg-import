@@ -1,5 +1,6 @@
 import baseVehicles from '@/data/vehicles.json';
 import stockcoachVehicles from '@/data/stockcoach-vehicles.json';
+import vehicleOverrides from '@/data/vehicle-overrides.json';
 import { BRANDS } from '@/data/brands';
 
 export type SiteVehicle = Record<string, unknown> & {
@@ -143,7 +144,37 @@ export function getAllVehicles(): SiteVehicle[] {
   const fromStockcoach = (stockcoachVehicles as unknown as Record<string, unknown>[])
     .map(normalizeStockcoach)
     .filter(v => !known.has(v.id));
-  return [...base, ...fromStockcoach];
+  const vehicles = [...base, ...fromStockcoach];
+  // Les tarifs MYG sont conservés séparément des imports fournisseur.
+  // Ne jamais réutiliser les photos d'une autre couleur pour les variantes.
+  const overrides = vehicleOverrides as Record<string, {
+    price: number;
+    variants: { id: string; model: string; color: string }[];
+  }>;
+  return vehicles.flatMap(vehicle => {
+    const override = overrides[vehicle.id];
+    if (!override) return [vehicle];
+    const updated = { ...vehicle, price: override.price };
+    return [
+      updated,
+      ...override.variants.filter(variant => !known.has(variant.id)).map(variant => ({
+        ...updated,
+        id: variant.id,
+        model: variant.model,
+        year: null,
+        mileage: null,
+        featured: false,
+        featuredOrder: null,
+        images: ['/images/vehicles/photos-a-venir.svg'],
+        details: {
+          ...(vehicle.details as Record<string, unknown> ?? {}),
+          Annee: '',
+          Kilometrage: '',
+          Couleur: variant.color,
+        },
+      })),
+    ];
+  });
 }
 
 export function getVisibleVehicles(): SiteVehicle[] {
