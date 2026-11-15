@@ -146,7 +146,8 @@ export function getAllVehicles(): SiteVehicle[] {
     .filter(v => !known.has(v.id));
   const vehicles = [...base, ...fromStockcoach];
   // Les tarifs MYG sont conservés séparément des imports fournisseur.
-  // Ne jamais réutiliser les photos d'une autre couleur pour les variantes.
+  // Chaque variante définit sa galerie : ne pas hériter des vues extérieures
+  // d'une autre couleur. Le partage d'habitacle doit être explicitement choisi.
   const overrides = vehicleOverrides as Record<string, {
     price: number;
     variants: { id: string; model: string; color: string; images: string[] }[];
@@ -161,6 +162,7 @@ export function getAllVehicles(): SiteVehicle[] {
         ...updated,
         id: variant.id,
         model: variant.model,
+        colors: [variant.color],
         year: null,
         mileage: null,
         featured: false,
@@ -171,6 +173,7 @@ export function getAllVehicles(): SiteVehicle[] {
           Annee: '',
           Kilometrage: '',
           Couleur: variant.color,
+          'Couleurs disponibles': variant.color,
         },
       })),
     ];

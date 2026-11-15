@@ -1,4 +1,37 @@
 {
+  "volkswagen-golf-150-dsg7": {
+    "price": 34760,
+    "variants": [
+      {
+        "id": "volkswagen-golf-150-dsg7-pure-white",
+        "model": "Golf — Pure White",
+        "color": "Pure White",
+        "images": [
+          "/images/vehicles/volkswagen-golf-pure-white/01.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/02.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/03.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/04.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/05.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/06.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/07.jpg",
+          "/images/vehicles/volkswagen-golf-pure-white/08.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/08.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/09.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/10.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/11.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/12.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/13.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/14.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/15.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/16.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/17.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/18.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/19.jpg",
+          "/images/vehicles/volkswagen-golf-150-dsg7/20.jpg"
+        ]
+      }
+    ]
+  },
   "hyundai-tucson-1f844cfa": {
     "price": 35840,
     "variants": []
