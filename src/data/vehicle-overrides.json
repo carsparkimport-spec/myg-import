@@ -4,28 +4,54 @@
     "variants": [
       {
         "id": "volkswagen-golf-150-dsg7-pure-white",
-        "model": "Golf — Pure White",
+        "model": "Golf",
         "color": "Pure White",
         "images": [
           "/images/vehicles/volkswagen-golf-blanche/01.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/02.jpg",
           "/images/vehicles/volkswagen-golf-blanche/03.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/04.jpg",
           "/images/vehicles/volkswagen-golf-blanche/05.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/06.jpg",
           "/images/vehicles/volkswagen-golf-blanche/07.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/06.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/04.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/02.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/16.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/11.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/17.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/14.jpg",
           "/images/vehicles/volkswagen-golf-blanche/08.jpg",
           "/images/vehicles/volkswagen-golf-blanche/09.jpg",
           "/images/vehicles/volkswagen-golf-blanche/10.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/11.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/12.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/13.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/14.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/15.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/16.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/17.jpg",
           "/images/vehicles/volkswagen-golf-blanche/18.jpg",
-          "/images/vehicles/volkswagen-golf-blanche/19.jpg"
+          "/images/vehicles/volkswagen-golf-blanche/19.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/15.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/12.jpg",
+          "/images/vehicles/volkswagen-golf-blanche/13.jpg"
+        ]
+      },
+      {
+        "id": "volkswagen-golf-150-dsg7-lapiz-blue",
+        "model": "Golf",
+        "color": "Lapiz Blue Metallic",
+        "images": [
+          "/images/vehicles/volkswagen-golf-bleue/02.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/07.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/03.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/05.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/04.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/06.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/01.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/08.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/09.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/10.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/11.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/12.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/13.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/14.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/15.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/16.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/17.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/18.jpg",
+          "/images/vehicles/volkswagen-golf-bleue/19.jpg"
         ]
       }
     ]
