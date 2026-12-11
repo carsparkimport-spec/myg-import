@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/eu/a-propos" },
   title: "À propos de MYG Import — Importateur auto Luxembourg",
   description:
     "MYG Import, votre spécialiste en importation automobile au Luxembourg. Passionnés d'automobiles japonaises, transparence totale, accompagnement personnalisé.",

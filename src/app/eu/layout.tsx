@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
-    default: "Véhicules européens premium Luxembourg — MYG Import",
+    absolute: "Véhicules européens premium Luxembourg — MYG Import",
     template: "%s — MYG Import Europe",
   },
   description:

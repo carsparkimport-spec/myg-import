@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { I18nProvider } from "@/i18n/I18nProvider";
+import JsonLd from "@/components/JsonLd";
+import { organizationJsonLd } from "@/lib/seo";
 
 // Bundle the fonts: production builds must not depend on Google Fonts responses.
 const inter = localFont({
@@ -45,6 +47,8 @@ export const metadata: Metadata = {
     google: "ZVKm5Z6YyJf5qEwEf8Xz7aObfDzF9Fx0XQrvBVComS4",
     other: { "msvalidate.01": "3A4DB76306E1EA5CB050E2D9764F8817" },
   },
+  // "./" = l'adresse de la page elle-même ; les pages en double la remplacent par l'adresse de référence.
+  alternates: { canonical: "./" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "website",
@@ -71,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         suppressHydrationWarning
         className={`${inter.variable} ${robotoMono.variable} ${oswald.variable} ${antonio.variable} antialiased`}
       >
+        <JsonLd data={organizationJsonLd} />
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

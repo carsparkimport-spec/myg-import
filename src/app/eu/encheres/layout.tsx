@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/jp/encheres" },
   title: "Enchères Véhicules Europe",
   description:
     "Accédez aux enchères de véhicules européens avec MYG Import. Sélection rigoureuse, inspection vérifiée, livraison au Luxembourg.",

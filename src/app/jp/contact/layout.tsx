@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/eu/contact" },
   title: "Contactez MYG Import — Devis gratuit import Japon Luxembourg",
   description:
     "Un projet d'importation depuis le Japon ? Contactez MYG Import au Luxembourg. Conseil gratuit, réponse sous 24h, devis personnalisé sans engagement.",
